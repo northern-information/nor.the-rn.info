@@ -6,6 +6,62 @@ function parseDuration(timeStr) {
   return undefined
 }
 
+// Lock screen, Control Center and Bluetooth "Now Playing" metadata. Without
+// it, iOS shows the site's touch icon instead of the cover.
+function setMediaSession(meta, handlers) {
+  if (!('mediaSession' in navigator)) return
+  const { title, artist, album, artwork } = meta
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title,
+    artist,
+    album,
+    artwork: artwork ? [{ src: artwork }] : [],
+  })
+  for (const action of [
+    'play',
+    'pause',
+    'seekbackward',
+    'seekforward',
+    'previoustrack',
+    'nexttrack',
+  ]) {
+    try {
+      navigator.mediaSession.setActionHandler(action, handlers[action] || null)
+    } catch {
+      // Unsupported action.
+    }
+  }
+}
+
+function audioMeta(audio) {
+  return {
+    title:
+      audio.dataset.title ||
+      document.querySelector('h1')?.textContent?.trim() ||
+      'Unknown',
+    artist: audio.dataset.artist || '',
+    album: audio.dataset.album || '',
+    artwork: audio.dataset.artwork || '',
+  }
+}
+
+// The native <audio> players, which work without Webamp.
+function initNativeMediaSession(audioElements) {
+  audioElements.forEach((audio) => {
+    audio.addEventListener('play', () => {
+      const seek = (delta) => {
+        audio.currentTime = Math.max(0, audio.currentTime + delta)
+      }
+      setMediaSession(audioMeta(audio), {
+        play: () => audio.play(),
+        pause: () => audio.pause(),
+        seekbackward: () => seek(-10),
+        seekforward: () => seek(10),
+      })
+    })
+  })
+}
+
 async function initWebamp() {
   // Release pages only.
   const target = document.getElementById('webamp-target')
@@ -13,6 +69,8 @@ async function initWebamp() {
 
   const audioElements = document.querySelectorAll('audio')
   if (audioElements.length === 0) return
+
+  initNativeMediaSession(audioElements)
 
   let Webamp
   try {
@@ -34,16 +92,12 @@ async function initWebamp() {
     const src = audio.src || audio.querySelector('source')?.src
     if (!src) return
 
-    const title =
-      audio.dataset.title ||
-      document.querySelector('h1')?.textContent?.trim() ||
-      'Unknown'
-    const artist = audio.dataset.artist || ''
+    const { title, artist, album, artwork } = audioMeta(audio)
     const duration = parseDuration(audio.dataset.duration)
 
     tracks.push({
       url: src,
-      metaData: { artist, title },
+      metaData: { artist, title, album, albumArtUrl: artwork },
       ...(duration !== undefined && { duration }),
     })
 
@@ -62,6 +116,38 @@ async function initWebamp() {
       },
     })
     await webamp.renderWhenReady(target)
+
+    // Not Webamp's own enableMediaSession: its action handlers would also
+    // control Webamp while a native <audio> player is the one playing.
+    const webampHandlers = {
+      play: () => webamp.play(),
+      pause: () => webamp.pause(),
+      seekbackward: () => webamp.seekBackward(10),
+      seekforward: () => webamp.seekForward(10),
+      previoustrack: () => webamp.previousTrack(),
+      nexttrack: () => webamp.nextTrack(),
+    }
+    let currentTrack = null
+    function claimMediaSession() {
+      if (!currentTrack) return
+      const { title, artist, album, albumArtUrl } = currentTrack.metaData
+      setMediaSession(
+        { title, artist, album, artwork: albumArtUrl },
+        webampHandlers,
+      )
+    }
+    webamp.onTrackDidChange((track) => {
+      currentTrack = track
+      if (webamp.getMediaStatus() === 'PLAYING') claimMediaSession()
+    })
+    // Webamp has no public play event, so watch its store for the change to
+    // PLAYING. That covers pressing play on a track that is already loaded.
+    let wasPlaying = false
+    webamp.store?.subscribe?.(() => {
+      const playing = webamp.getMediaStatus() === 'PLAYING'
+      if (playing && !wasPlaying) claimMediaSession()
+      wasPlaying = playing
+    })
 
     // Webamp can render #webamp outside the target.
     const webampEl = document.querySelector('#webamp')
