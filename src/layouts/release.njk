@@ -84,6 +84,8 @@ eleventyComputed:
               data-title="{{ track.title | escape }}"
               data-artist="{{ track.artist | default(release.project) | escape }}"
               data-duration="{{ track.length }}"
+              data-album="{{ release.title | escape }}"
+              data-artwork="{{ release.cover_url | escape }}"
             >
               Your browser does not support the audio element.
             </audio>
