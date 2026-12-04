@@ -12,8 +12,8 @@
  *
  * A link is dead only when it fails two times: one time in a parallel pass,
  * and again in a slow sequential pass. Statuses that bot protection or rate
- * limits also send (400, 401, 403, 429) and timeouts are "unknown". They are
- * reported but never marked.
+ * limits also send (400, 401, 403, 429) and response timeouts are "unknown".
+ * They are reported but never marked. A connection that never opens is dead.
  *
  * The script makes about 1,800 requests and takes some minutes. Run it by
  * hand, then review and commit dead-links.json.
@@ -49,9 +49,14 @@ const REPO_FILE_LINK = new RegExp(
   'i'
 )
 
+// A host that never accepts a connection is gone. A server that accepts the
+// connection and then stalls (TimeoutError) stays "unknown".
 const DEAD_CODES = new Set([
   'ENOTFOUND',
   'ECONNREFUSED',
+  'EHOSTUNREACH',
+  'ENETUNREACH',
+  'UND_ERR_CONNECT_TIMEOUT',
   'CERT_HAS_EXPIRED',
   'ERR_TLS_CERT_ALTNAME_INVALID',
   'DEPTH_ZERO_SELF_SIGNED_CERT',
