@@ -12,12 +12,16 @@
     "since": "2026-11-17"
   },
   "https://arthurzdrinc.com": {
-    "status": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
+    "status": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
     "since": "2026-11-17"
   },
   "https://bridgesofkonigsberg.com": {
     "status": "ENOTFOUND",
     "since": "2026-11-17"
+  },
+  "https://cci.dev": {
+    "status": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-04"
   },
   "https://consciouscompanyleadersforum.com/": {
     "status": "ENOTFOUND",
@@ -25,22 +29,6 @@
   },
   "https://discography.tyleretters.com": {
     "status": "ENOTFOUND",
-    "since": "2026-11-17"
-  },
-  "https://eco-futurism-corp.bandcamp.com/album/life-in-warp": {
-    "status": 404,
-    "since": "2026-11-17"
-  },
-  "https://endlessfieldstudios.bandcamp.com/album/endless-field-studios-volume-1": {
-    "status": 404,
-    "since": "2026-11-17"
-  },
-  "https://endlessfieldstudios.bandcamp.com/album/endless-field-studios-volume-2": {
-    "status": 404,
-    "since": "2026-11-17"
-  },
-  "https://endlessfieldstudios.bandcamp.com/album/endless-field-studios-volume-3": {
-    "status": 404,
     "since": "2026-11-17"
   },
   "https://github.com/monome-community/norns-community/blob/main/assets/javascript/script.ts": {
@@ -99,6 +87,10 @@
     "status": "ENOTFOUND",
     "since": "2026-11-17"
   },
+  "https://monome.org/docs/teletype/studies-1/": {
+    "status": 404,
+    "since": "2026-12-04"
+  },
   "https://monome.org/norns": {
     "status": 404,
     "since": "2026-11-17"
@@ -135,9 +127,17 @@
     "status": 503,
     "since": "2026-11-17"
   },
+  "https://podcasts.apple.com/us/podcast/episode-99-tutorials-in-self-isolation/id479559706?i=1000483130629": {
+    "status": 404,
+    "since": "2026-12-04"
+  },
   "https://rashomon.blue/01-italian-ambient-pt-1/": {
     "status": 404,
     "since": "2026-11-17"
+  },
+  "https://schollz.com": {
+    "status": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-04"
   },
   "https://sidereallobby.com": {
     "status": "ENOTFOUND",
@@ -150,6 +150,10 @@
   "https://tbwtb.co": {
     "status": "ENOTFOUND",
     "since": "2026-11-17"
+  },
+  "https://teamgaslight.com/": {
+    "status": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-04"
   },
   "https://twitter.com/argotechnica": {
     "status": 404,
@@ -193,10 +197,6 @@
   },
   "https://www.rasplyn.com/": {
     "status": "ENOTFOUND",
-    "since": "2026-11-17"
-  },
-  "https://www.theparisreview.org/blog/author/nmacluaghlin": {
-    "status": 404,
     "since": "2026-11-17"
   },
   "https://www.youtube.com/@tyleretters7237": {
