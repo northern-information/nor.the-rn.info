@@ -29,7 +29,7 @@ I did an un-planned, un-promoted, un-rehearsed live stream two nights ago. I thi
 
 ![CCI](/images/coral-carrier-incarnadine.gif)
 
-[CCI](https://cci.dev) development continues. The spirals are contracting.
+[CCI](https://web.archive.org/web/20230315204924/https://cci.dev/) development continues. The spirals are contracting.
 
 ## _Continuum Hack_
 

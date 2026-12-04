@@ -17,7 +17,7 @@ In short, I'm saying "no" much more than usual. The increased focus and slower p
 
 ## Major Arcana
 
-- [_Coral Carrier Incarnadine_](https://cci.dev) began her multi-decade voyage.
+- [_Coral Carrier Incarnadine_](https://web.archive.org/web/20230315204924/https://cci.dev/) began her multi-decade voyage.
 - [_FADE SCATTER REPLICATE_](https://stuxnet.bandcamp.com/album/fade-scatter-replicate) marked the return of Stuxnet.
 - _Sound + Process_ [interviewed the Northern Information Applied Sciences & Phantasms Working Division](https://soundcloud.com/sound-and-process/episode-23).
 - Flash Crash, [crashed](https://llllllll.co/t/flash-crash-end/).
@@ -49,7 +49,7 @@ And the long-heralded "Kowloon City" mix may finally see the light of dawn....
 
 ![Coral Carrier Incarnadine](/images/coral-carrier-incarnadine.gif)
 
-The [CCI](https://cci.dev) project continues at an intentionally glacial pace. Last year included deep explorations into cryptography-based game mechanics, web interfaces, state management, and collaborative world building. There was a rather substantial (and surprising) side-quest to build the [soot sprite library](https://github.com/northern-information/soot). We also watched a few movies together on the Discord.
+The [CCI](https://web.archive.org/web/20230315204924/https://cci.dev/) project continues at an intentionally glacial pace. Last year included deep explorations into cryptography-based game mechanics, web interfaces, state management, and collaborative world building. There was a rather substantial (and surprising) side-quest to build the [soot sprite library](https://github.com/northern-information/soot). We also watched a few movies together on the Discord.
 
 ## Klang Magazine
 
