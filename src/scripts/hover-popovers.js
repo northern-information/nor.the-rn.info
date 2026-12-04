@@ -1,6 +1,7 @@
-// Opens a dead-link popover on hover (see lib/deadLinks.js). Tap, click and
-// keyboard open it without this script.
-for (const button of document.querySelectorAll('.link-dead-skull')) {
+// Opens a popover on hover for buttons with `data-hover-popover`: the dead-link
+// ☠ (lib/deadLinks.js) and the no-AI badge (src/includes/noAi.njk). Tap, click
+// and keyboard open it without this script.
+for (const button of document.querySelectorAll('[data-hover-popover]')) {
   const note = button.popoverTargetElement
   if (!note) continue
   button.addEventListener('mouseenter', () => {

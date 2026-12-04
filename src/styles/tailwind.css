@@ -197,15 +197,24 @@
     font-variant-emoji: text;
   }
 
-  .link-dead-note {
+  /* "AI Policy" button from src/includes/noAi.njk. The include sets the
+     color. */
+  .no-ai-badge {
+    @apply cursor-help border-0 bg-transparent p-0 font-mono text-sm;
+  }
+
+  /* The no-AI popover shares the dead-link style. */
+  .link-dead-note,
+  .no-ai-note {
     @apply m-auto max-w-xs border border-red-400 bg-black px-2 py-1 font-mono text-sm text-stone-100;
   }
 
-  /* Next to the ☠ where the browser supports anchor positioning. The inline
-     anchor-name and position-anchor come from lib/deadLinks.js. Otherwise the
-     popover is centered in the viewport. */
+  /* Next to the ☠ or badge where the browser supports anchor positioning. The
+     inline anchor-name and position-anchor come from lib/deadLinks.js and
+     noAi.njk. Otherwise the popover is centered in the viewport. */
   @supports (position-area: top) {
-    .link-dead-note {
+    .link-dead-note,
+    .no-ai-note {
       @apply mb-1;
       inset: auto;
       position-area: top;
