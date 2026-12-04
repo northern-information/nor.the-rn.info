@@ -13,6 +13,12 @@
         >
       </li>
       <li>{{ site.META.INVOCATION }}</li>
+      <li>
+        {#- Red-600 on white is 4.8:1. Red-400 is too light here. #}
+        {%- set noAiId = 'footer' %}
+        {%- set noAiClass = 'text-red-600 hover:text-red-700' %}
+        {% include "noAi.njk" %}
+      </li>
     </ul>
     <ul class="bg-white px-2 py-2 text-black lg:col-span-2">
       <li>
