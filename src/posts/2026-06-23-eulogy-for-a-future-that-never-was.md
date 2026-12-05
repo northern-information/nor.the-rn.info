@@ -19,7 +19,7 @@ I don't know what I want anymore.
 
 I had so many visions for this future that never was. In high school they told you your GPA really mattered, that you wouldn't get into college without a good one. In art college they told you your portfolio mattered. It really doesn't. It is 90% about who you know. Only maybe 10% about what you know or how good you are at the thing.
 
-I'm happy with what I do each day. I connect people with music. I build tools for people to make better music. I write music. I can sleep easy at night knowing that I am - ultimately - helping preserve and carry the torch of music forward. I can't think of a higher calling.
+I'm happy with what I do each day. I connect people with music. I build tools for people to make better music. I write music. I can sleep easy at night knowing that I am—ultimately—helping preserve and carry the torch of music forward. I can't think of a higher calling.
 
 But.
 

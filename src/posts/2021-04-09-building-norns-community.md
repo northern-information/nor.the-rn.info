@@ -47,7 +47,7 @@ Naturally, people started using Discourse to address these needs. Personally, I 
 - How might we make an "app store" experience for norns scripts?
 - How might we get the community buy-in needed for adoption?
 
-The experiencing of finding new scripts is hit or miss. New scripts that have a lot of activity are typically top of mind since they are surfaced by Discourse. But what about older scripts? With some patience you can get to them, but it requires a lot of searching and reading. Discourse is "text first" - you can't see images while browsing threads. This made "shopping" for scripts something of a guessing game. Click on a thread, maybe get lucky?
+The experiencing of finding new scripts is hit or miss. New scripts that have a lot of activity are typically top of mind since they are surfaced by Discourse. But what about older scripts? With some patience you can get to them, but it requires a lot of searching and reading. Discourse is "text first"—you can't see images while browsing threads. This made "shopping" for scripts something of a guessing game. Click on a thread, maybe get lucky?
 
 Furthermore, while the forum is very well moderated, there is no enforced information architecture (IA). Thread titles can be whatever. Script descriptions might be just a screenshot, or just some text, or a video...
 
@@ -167,7 +167,7 @@ wiki.js allows you to connect permission levels with the type of authentication.
 
 This was a really fun project to be a part of. Once we were reasonably certain with the author instructions we started inviting script authors to add their work. For the experience to be a success for non-authors, there needed to be a critical mass of scripts on day one. As of go live we have about 80 which is a resounding success. I've already discovered new scripts!
 
-A special shout out to Jordan - working with him was an absolute joy. He was measured, pragmatic, selfless, and gave me lots of help as I learned how ClojureScript worked.
+A special shout out to Jordan—working with him was an absolute joy. He was measured, pragmatic, selfless, and gave me lots of help as I learned how ClojureScript worked.
 
 I hope you enjoy using [norns.community](https://norns.community) as much as I enjoyed making it. My hope is for this community nurtured wiki to become the defacto place to learn about all of the amazing scripts out there.
 

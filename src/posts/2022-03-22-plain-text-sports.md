@@ -13,4 +13,4 @@ A sports fan I am not, but [plaintextsports.com](https://plaintextsports.com/) i
 - Extremely fast load time
 - No ads
 
-This is what the internet could be like. The wool's been pulled over our eyes. Brainwashed to think "high tech" is synonymous with videos and animations and image galleries and sliders... No, this is "sideways tech" - tech that explores a different timeline. Reminds me of many of the [gemini sites](gemini://tilde.club/~tse) I've explored.
+This is what the internet could be like. The wool's been pulled over our eyes. Brainwashed to think "high tech" is synonymous with videos and animations and image galleries and sliders... No, this is "sideways tech"—tech that explores a different timeline. Reminds me of many of the [gemini sites](gemini://tilde.club/~tse) I've explored.

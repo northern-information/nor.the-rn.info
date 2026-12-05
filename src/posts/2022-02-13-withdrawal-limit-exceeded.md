@@ -15,7 +15,7 @@ My helmet's primary visor is open but the polarized visor is down. It is 90 degr
 
 ![Rainbows via leaded glass window refraction.](/images/perfecto.jpg)
 
-The jacket is one of my few authentically sentimental possessions. It is a Schott NYC Perfecto. It was wonderfully broken in when Doc gave it to me. During the transition rituals, it drank entire bottle of diluted baby oil - an offering that yielded another half century of life. In most contexts, the leather jacket — that eternal symbol of rebellion — is a loud fashion statement. But when you're riding a motorcycle, it is just another piece of life-saving technology.
+The jacket is one of my few authentically sentimental possessions. It is a Schott NYC Perfecto. It was wonderfully broken in when Doc gave it to me. During the transition rituals, it drank entire bottle of diluted baby oil—an offering that yielded another half century of life. In most contexts, the leather jacket — that eternal symbol of rebellion — is a loud fashion statement. But when you're riding a motorcycle, it is just another piece of life-saving technology.
 
 I use ear protection while riding. Simple DayGlo plugs, the kind that come in those plastic barrels, measured in hundreds. There are few sensations as sweet as having just the right equipment, clothing, tools, or knowledge for a task...
 

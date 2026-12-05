@@ -5,7 +5,7 @@ date: 2019-08-28
 
 I wonder if they knew it was going to happen? Or if they were caught by surprise? Worse... if they weren't. Was it a tragic slip? A fatal miscalculation? Or was it pre-meditated?
 
-I live in Fox River Grove, Illinois. Fox River Grove is famous for two things. The first is the tallest point in McHenry County - the Norge Ski Jump. The second is the horrific school bus train incident that resulted in numerous fatalities in the early nineties. I don't know the details. I have a story in my head that the incident resulted in the mandate (law?) that all school bus drivers have to stop and look both ways before crossing train tracks. Apocryphal or no, I think about it often.
+I live in Fox River Grove, Illinois. Fox River Grove is famous for two things. The first is the tallest point in McHenry County—the Norge Ski Jump. The second is the horrific school bus train incident that resulted in numerous fatalities in the early nineties. I don't know the details. I have a story in my head that the incident resulted in the mandate (law?) that all school bus drivers have to stop and look both ways before crossing train tracks. Apocryphal or no, I think about it often.
 
 There is still a memorial to the kids, almost 30 years later. I pass it twice a day.
 
@@ -15,7 +15,7 @@ During my commutes with Metra, there have been approximately three pedestrian tr
 
 With each, there is a pattern. An announcement over the intercom. Unknown time tables. Information about what station we are going stopped at. Which train cars will be open. Some people get off. Some people stay on. After approximately three hours, the trains move again.
 
-I've never felt annoyed or inconvenienced. Instead it is a strange sense of sorrow and camaraderie. The sorrow is for the one who - presumably - died. The outcomes other then death for a pedestrian train incident seem as rare as they are likely. The camaraderie is for my fellow commuters with all their parallel feelings of sorrow.
+I've never felt annoyed or inconvenienced. Instead it is a strange sense of sorrow and camaraderie. The sorrow is for the one who—presumably—died. The outcomes other then death for a pedestrian train incident seem as rare as they are likely. The camaraderie is for my fellow commuters with all their parallel feelings of sorrow.
 
 There is more sorrow for the family, lives forever changed. The phone calls could be going out this very moment. Or perhaps there is no family. I will never know.
 

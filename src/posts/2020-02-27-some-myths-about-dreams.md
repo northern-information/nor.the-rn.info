@@ -1,5 +1,5 @@
 ---
-title: "Some Myths About Dreams"
+title: "Some Myths about Dreams"
 date: 2020-02-27
 ---
 
@@ -11,7 +11,7 @@ The illegibilty of words is a common dream myth. Supposedly, books ought to be e
 
 **Myth #2: Electronics Don't Work**
 
-The classic lucid dream acid test is flipping the light switch. If the lights don't go on - the theory posits - then you must be dreaming. This is not my experience. Light switches, phones, computers and all sorts of other electronic devices consistently function in my dreams. (Not to mention, there are plently of burnt out lights in waking life...) While electronics tend to "work" in my dreams, they often open up new avenues of terror. Just last night I was lost in a myriad of menus on my phone as I frantically tried to navigate to the camera app. A pathology unique to UI and graphic designers, perhaps?
+The classic lucid dream acid test is flipping the light switch. If the lights don't go on—the theory posits—then you must be dreaming. This is not my experience. Light switches, phones, computers and all sorts of other electronic devices consistently function in my dreams. (Not to mention, there are plently of burnt out lights in waking life...) While electronics tend to "work" in my dreams, they often open up new avenues of terror. Just last night I was lost in a myriad of menus on my phone as I frantically tried to navigate to the camera app. A pathology unique to UI and graphic designers, perhaps?
 
 **Myth #3: You Can't Die**
 

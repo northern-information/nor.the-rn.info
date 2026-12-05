@@ -5,9 +5,9 @@ date: 2025-01-07
 
 ![The Long Now At Work - my own past self's implementation of their principals forces me to think about it in the future](/images/long-now-at-work.png)
 
-As an artist, part of my job is to think about my audience. Who are they? Where do they come from? How are the like or unlike me? The interesting thing - for me specifically - is that my primary audience has always been precisely (unfortunately) the same person: myself.
+As an artist, part of my job is to think about my audience. Who are they? Where do they come from? How are the like or unlike me? The interesting thing—for me specifically—is that my primary audience has always been precisely (unfortunately) the same person: myself.
 
-_"All you touch and all you see is all your life will ever be." - Roger Waters_
+_"All you touch and all you see is all your life will ever be."—Roger Waters_
 
 I am a time artist. Music is my favorite expression of this class-alignment. Music requires time to operate in ways that other media do not. Imagine being able to read 1,000 words per minute. (As of writing this there are probably AIs that are optimized to do much better.)
 

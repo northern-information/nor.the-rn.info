@@ -49,7 +49,7 @@ Though I know I have several days of biological combat ahead of me, I take comfo
 
 ![Zdzislaw Beksinski](/images/zdzislaw-beksinski-2.jpg)
 
-COVID: The Symbol was constructed layer-by-layer, by millions of people. We all spun the myth together like so many wasps meticulously layering newspaper scraps into a nest. A headline of lockdown orders here. A grim photograph of bodies overflowing the freezers there. Crucially, at the nest's very core lies a dark mystery - for even now in 2024 there is no consensus as to where the virus actually came from, making it all the more terrifying. And the misinformation is so snarled in with everything I question many of my own memories.
+COVID: The Symbol was constructed layer-by-layer, by millions of people. We all spun the myth together like so many wasps meticulously layering newspaper scraps into a nest. A headline of lockdown orders here. A grim photograph of bodies overflowing the freezers there. Crucially, at the nest's very core lies a dark mystery—for even now in 2024 there is no consensus as to where the virus actually came from, making it all the more terrifying. And the misinformation is so snarled in with everything I question many of my own memories.
 
 What, exactly, does COVID symbolize? Different things for different people, for sure. But for me it is: the _stranger_, the _other_, the _unknown_, and _death_.
 
@@ -61,7 +61,7 @@ It is important for me to separate these aspects as categorically distinct from 
 
 ![Zdzislaw Beksinski](/images/zdzislaw-beksinski-3.jpg)
 
-The third head of the COVID cerebus is a hyperobject - a thing so massively distributed in time and space that it defies traditional categorization and taxonomy.
+The third head of the COVID cerebus is a hyperobject—a thing so massively distributed in time and space that it defies traditional categorization and taxonomy.
 
 Oil is perhaps my favorite example of a hyperobject. Unbelievably ancient fossil fuels, driver of war, the lifeblood of industry, enabler of transit, the taste of her cherry chapstick, greenhouse effect, fractal nausea, the micro-plastics in our bloodstreams, Zdzislaw Beksinski's paint. To invoke oil is to invoke all of these things.
 
@@ -97,9 +97,9 @@ Hauntology typically operates on a macro "where are our solarpunk airships?" lev
 
 Before the pandemic, I had a pretty clear vision of what my future was going to be. Post-pandemic everything is upended and inverted. It's taken massive effort for me to tease out which echoes of the pandemic are communal, which are personal karma, which are sheer violence of natural selection, which are chaos, which are coincidence.
 
-I know what I'm feeling is different than looking back at my youth through rose-colored glasses and submitting to nostalgia - though I do my fair share of that, too. No, this feeling is the result of reconciling a delta that could only be caused by cosmically fucked rounding errors. This blog post is an important piece of that work, as are all the COVID posts I've made.
+I know what I'm feeling is different than looking back at my youth through rose-colored glasses and submitting to nostalgia—though I do my fair share of that, too. No, this feeling is the result of reconciling a delta that could only be caused by cosmically fucked rounding errors. This blog post is an important piece of that work, as are all the COVID posts I've made.
 
-The future I now call the present is haunted by _the very vision of what I thought it would be_, because this is so emphatically _not_ that future. And my past is haunted by the memories I experience in this broken future. The work now is re-orienting myself in time and space, imagining new futures, and finding the next mountain... once - if - this _New Confusion_ fades.
+The future I now call the present is haunted by _the very vision of what I thought it would be_, because this is so emphatically _not_ that future. And my past is haunted by the memories I experience in this broken future. The work now is re-orienting myself in time and space, imagining new futures, and finding the next mountain... once—if—this _New Confusion_ fades.
 
 ---
 

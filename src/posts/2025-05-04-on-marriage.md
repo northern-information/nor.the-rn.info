@@ -25,7 +25,7 @@ You're coupling your finances, your debts, your property. None of this proved to
 
 > Self-portrait by Sage.
 
-I think "culturally" marriage maybe meant something different back when all (western) marriages literally - more or less - meant the same thing: one man, one woman, monogamy. Sage and I were monogamous with the option to explore other types of relationships after clearing it with each other. Neither of us exercised this privilege. I find dating one person to be complex enough, thank you very much.
+I think "culturally" marriage maybe meant something different back when all (western) marriages literally—more or less—meant the same thing: one man, one woman, monogamy. Sage and I were monogamous with the option to explore other types of relationships after clearing it with each other. Neither of us exercised this privilege. I find dating one person to be complex enough, thank you very much.
 
 Having a ring on my finger felt nice. I often played with it, twirled it around. I took it off on March 14, 2025 and I still habitually reach with my thumb. My first ring was plain titanium with a bog oak interior. I experienced much duress when I lost it briefly last year. That thing was on my finger for almost ten years. My replacement was a limited edition Killswitch Engage skull ring. Very loud, very ostentatious, very metal. I loved it. Sage was my ride or die, after all. Wearing a ring made me feel wanted, possessed, needed. Like I belonged. Like I said, it was nice. It was also a very simple signal to the world: taken.
 
@@ -55,7 +55,7 @@ There were some particularly insidious second-order effects. Chain reactions of 
 
 ![Dissolution](/images/dissolution.jpg)
 
-I poured my heart into making a [mixtape](/music/dj-stuxnet/dissolution/) for her - a little sentimental coda for our time together.
+I poured my heart into making a [mixtape](/music/dj-stuxnet/dissolution/) for her—a little sentimental coda for our time together.
 
 Divorce has a stigma around it in the west: failure, shame, embarrassment. People bottle it up and don't talk about it. Nonsense, in my opinion. I don't feel any of these things. Part of my healing process has been to talk about it. To let others know whats going on. This very post.
 
