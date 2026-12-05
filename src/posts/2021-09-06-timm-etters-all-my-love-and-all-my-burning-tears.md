@@ -21,7 +21,7 @@ That night he picked me up from my therapist's office. It was a cold and shitty 
 
 Aside from my parents, Timm was the singularly most influential role model / human / mentor / artist / source-of-positivity in my life. According to our bloodline, he was my uncle, but our relationship was always more of a big brother/little brother thing. And not just any big brother. The cool big brother. The big brother that let you stay up late with him and order pizza and watch David Lynch's _Dune_ when you were 10.
 
-I have so much to say about him and it is all trying to come out at once. Saturday was both [Flash Crash](https://flashcrash.net) and the debut of my new band [Sidereal Lobby](https://sidereallobby.com). I got the news from my dad right as the show started. I stuffed it away in a dark corner of my brain and glanced at the clock - seven hours to go before the show was over. Perhaps I could cry then.
+I have so much to say about him and it is all trying to come out at once. Saturday was both [Flash Crash](https://flashcrash.net) and the debut of my new band [Sidereal Lobby](https://sidereallobby.com). I got the news from my dad right as the show started. I stuffed it away in a dark corner of my brain and glanced at the clock—seven hours to go before the show was over. Perhaps I could cry then.
 
 Sunday, the news was still in the dark corner. I was highly aware of it but couldn't look at it.
 
@@ -49,7 +49,7 @@ Once I got a little older, I would spend a weekend with him once or twice a year
 
 Timm let me go to work with him. Timm was [a prolific muralist](https://timmetters.com/murals) and often worked at schools. He loved working during school hours because he got to talk with all the kids. But sometimes he'd go in at night, blast hip-hop, and paint paint paint. Above we can see me following in is footsteps and painting a mural at my own high school.
 
-One night we were at Waubonsie Valley High and Timm taught me the "tape game" - think curling but with rolls of painters tape down school hallways.
+One night we were at Waubonsie Valley High and Timm taught me the "tape game"—think curling but with rolls of painters tape down school hallways.
 
 We spent a lot of time together. And a good percentage of that time was in his truck driving up and down I-355. It was here, during these rides, my path as a musician would be solidified.
 
@@ -79,7 +79,7 @@ As I grew up, it was a joy to share my music with him. He could trace every infl
 
 Timm,
 
-I had to stop going through photos to share for this post because there are just too many. I was your best man at the wedding (when I was 13 or something!) I modeled myself after you. Thank you for sharing your life with me. Thank you for sharing your joy, your passion, your art, your kindness, your humor, and your authenticity. I always looked up to you. Aspired to be like you. Indeed, there was a time I was officially training as your apprentice to perhaps one day take over your business. You told me I was the first one to ever contribute actual acrylic on one of your commissioned murals. So many of your tics, memes, sayings, and jokes became the fabric of my personality. Perhaps - most intimately - I adopted your laugh. Anyone who's ever talked with me knows the laugh. It's that single, earnest, hearty, wry, "HAH!" typically followed by a: "That's awesome."
+I had to stop going through photos to share for this post because there are just too many. I was your best man at the wedding (when I was 13 or something!) I modeled myself after you. Thank you for sharing your life with me. Thank you for sharing your joy, your passion, your art, your kindness, your humor, and your authenticity. I always looked up to you. Aspired to be like you. Indeed, there was a time I was officially training as your apprentice to perhaps one day take over your business. You told me I was the first one to ever contribute actual acrylic on one of your commissioned murals. So many of your tics, memes, sayings, and jokes became the fabric of my personality. Perhaps—most intimately—I adopted your laugh. Anyone who's ever talked with me knows the laugh. It's that single, earnest, hearty, wry, "HAH!" typically followed by a: "That's awesome."
 
 Your body was like Anakin's at the end there. More machine than man. Wires going into your spine and everything. Testicular cancer as a young man marked the start of all those decades of complications. I know you were in unbearable of suffering at the end. I'm thankful you don't have to suffer any more.
 

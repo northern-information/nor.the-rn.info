@@ -15,7 +15,7 @@ Mooallem continues:
 
 > There's an idea in sociology that, as social creatures, we are only ourselves because we perform being those selves every day; our individual identities depend on the frameworks in which we're embedded. But during this first act of the pandemic, the entire theater in which many people gave those performances crumbled. "Like, if I'm working in a hospital," Milstein explained, "I think of myself as a doctor. I'm someone who can save my patients. But now I'm in a situation where I can't save my patients. So am I still that? Or am I still a teacher if I'm not going to school?" This kind of subtle identity crisis was replicated millions of times, all across New York City and the world. Hagen and Milstein were also picking up on a separate kind of "socio-material crisis": a breakdown in the predictability of the material world around you. That elevator button you push every day might suddenly be a vector of disease. Grocery shelves might be empty. Even the city itself seemed to be, in an experiential sense, dissolving; "New York City is right now a very abstract concept," one woman in the Bronx explained: a disjointed set of neighborhoods that most people had ceased traveling among.
 
-It is day 1080 and I am still suffering from this socio-material crisis, general pandemic anxiety, and - maybe worst of all - rage at the lack of shared language and rituals.
+It is day 1080 and I am still suffering from this socio-material crisis, general pandemic anxiety, and—maybe worst of all—rage at the lack of shared language and rituals.
 
 It is like we were lobotomized. We don't know how to talk about it. We don't know when to talk about it. And frighteningly few works of art have been made to confront it.
 

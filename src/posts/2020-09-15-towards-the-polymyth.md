@@ -7,9 +7,9 @@ This post has been rattling around in my head for a few months now. It picks up 
 
 Recommended listening for this post: [https://theybecamewhattheybeheld.bandcamp.com/album/ep1](https://theybecamewhattheybeheld.bandcamp.com/album/ep1)
 
-## The Monomyth is a Lie
+## The Monomyth Is a Lie
 
-The hero's journey - or monomyth - is a dangerous lie. As a template for storytelling it dutifully gets the job done, but the the problem is that it doesn't work in real life. This is a rhetorical generalization, but: we tend to anchor our personal narratives in the media we consume.
+The hero's journey—or monomyth—is a dangerous lie. As a template for storytelling it dutifully gets the job done, but the the problem is that it doesn't work in real life. This is a rhetorical generalization, but: we tend to anchor our personal narratives in the media we consume.
 
 As an aside, I think this is one of the reasons why representation in media become a subject of discourse lately. A superhero fan I am not, but I couldn't help but notice all the positive responses from people of color in regards to _Black Panther_, all the little girls in regards to _Wonder Woman_. Storytelling 101: we relate to characters who are like us.
 
@@ -17,7 +17,7 @@ The monomyth is dangerous because it transitively promulgates the _myth_ that yo
 
 This myth of radical self-reliance is further reinforced by folklore such as the American Dream and aphorisms like, "you are responsible for you," or "early to bed early to rise makes a man healthy, wealthy, and wise."
 
-Many facets of our culture are built on this idea. In _Capitalist Realism_ (2009), Mark Fisher pointed to "the privatization of stress," - this notion that we've accepted it as incumbent on individuals to resolve their own psychological distress which our society and/or culture created.
+Many facets of our culture are built on this idea. In _Capitalist Realism_ (2009), Mark Fisher pointed to "the privatization of stress"—this notion that we've accepted it as incumbent on individuals to resolve their own psychological distress which our society and/or culture created.
 
 Student debt? _Your_ problem. Neigh! Your responsibility! No one gets a free ticket! Addiction? _You_ didn't get enough love as a child. Depression? Must've been _your_ childhood, too. Or maybe _your_ genetics? Anxiety? _You've_ made bad life decisions. Change _your_ circumstances.
 
@@ -39,7 +39,7 @@ We are the polymyth.
 
 ## Climate Crisis
 
-We all need each other and we always have. The notion that you're an island leads to isolation, guilt, and anxiety. Not only does this myth isolate us from each other but also the planet itself. Humans are not somehow separate or transcendent or "outside" what we've come to call nature. We are natural. Computers and technology are also "natural" - everything you've ever seen or thought about is natural. As the lyrics go, "All you touch and all you see is all your life will ever be."
+We all need each other and we always have. The notion that you're an island leads to isolation, guilt, and anxiety. Not only does this myth isolate us from each other but also the planet itself. Humans are not somehow separate or transcendent or "outside" what we've come to call nature. We are natural. Computers and technology are also "natural"—everything you've ever seen or thought about is natural. As the lyrics go, "All you touch and all you see is all your life will ever be."
 
 It all exists within the same reality. I do not find the distinction of "artificial versus natural," a very useful one.
 
@@ -53,7 +53,7 @@ Just as we need each other we also need the earth. We always have. Geo-engineeri
 
 Working together can be hard. For each project listed in my [discography](/music/) there are probably twice that number that are unlisted. Failed, false-started, disbanded, dissolved. I'm an atheist and music venues have always been my places of worship. The communal experience of music is one of the most powerful things I've ever felt.
 
-I write, release, and perform music for two reasons. Firstly for myself - because I love the craft, I love the expression, I love the joy of creating. Secondly for you - as an offering, a gift, a chance to have experiences like those I've had in mosh pits where I've simultaneously lost and found myself.
+I write, release, and perform music for two reasons. Firstly for myself—because I love the craft, I love the expression, I love the joy of creating. Secondly for you—as an offering, a gift, a chance to have experiences like those I've had in mosh pits where I've simultaneously lost and found myself.
 
 This year has marked a huge shift in my practice. I still write music, but I've gravitated towards programming tools _for others_ to write music.
 [Cascades](https://l.llllllll.co/cascades), [Conway Music](https://l.llllllll.co/conway), [Markov Music](https://l.llllllll.co/markov), [dronecaster](https://l.llllllll.co/dronecaster), and [arcologies](https://l.llllllll.co/arcologies) are each expressions of my aesthetics translated into code. Making tools for others is fun, and [watching what people make with them is totally surreal](https://northern-information.github.io/arcologies-docs/gallery).

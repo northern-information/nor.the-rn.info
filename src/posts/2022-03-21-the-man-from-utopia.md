@@ -15,7 +15,7 @@ Probably.
 
 I dunno about you, but these days I feel like I'm just a tumbleweed tumblin' through time.
 
-The last two hours (17:00 - 19:00 PDT) felt like six years.
+The last two hours (17:00–19:00 PDT) felt like six years.
 
 I look at "node 21/31" atop this post and... yes, git confirms this is indeed node 21. Yes... indeed, I have been doing this experiment for three weeks. But it feels like I haven't started yet? Or that I've been doing it for ten years?
 

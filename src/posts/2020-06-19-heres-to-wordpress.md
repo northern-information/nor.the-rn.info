@@ -55,7 +55,7 @@ Here's to the WSOD.
 
 Here's to only the homepage working.
 
-Here's to permalinks - pretty and otherwise.
+Here's to permalinks—pretty and otherwise.
 
 Here's to `/wp-admin`.
 

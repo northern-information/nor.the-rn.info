@@ -9,7 +9,7 @@ For many, the start never happens. The blank canvas is too overwhelming or the "
 
 For others, the middle is agony. Endless revisions, lost in the hall of mirrors and self doubt. We conflate work with progress.
 
-For yet others, the end is perpetually held in abeyance and forever relegated to the "Not Yet." We forget no work is ever finished - only abandoned. And even after that, a still deeper sorrow awaits.
+For yet others, the end is perpetually held in abeyance and forever relegated to the "Not Yet." We forget no work is ever finished—only abandoned. And even after that, a still deeper sorrow awaits.
 
 For me, he sits cross-legged in the middle of the road. Semi-trucks scream so many diesel dirges. Their headlights throw our shadows along arcs of asymptotic infinities. A thin and sour wind. He smiles. He flicks his cigarette at me.
 

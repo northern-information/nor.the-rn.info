@@ -9,7 +9,7 @@ I'm traveling soon. Why not pair with a social fast? Then it hit me: _everyone s
 2. Nothing is good enough.
 3. It is going to get more interesting before it gets less interesting.
 
-## Pop quiz! Are You In WWIII?
+## Pop Quiz! Are You in WWIII?
 
 ![Loose Lips Might Sink Ships](/images/loose-lips-might-sink-ships.jpg)
 
@@ -22,11 +22,11 @@ For almost a decade, I have considered myself an active participant in WWIII. In
 - How many frauds were committed with some or all of your data?
 - How many of your exasperated, "Oh, aren't computers just frustrating sometimes?" moments were actually something more sinister?
 
-The answer to all these questions - for everyone who has ever used a computer! - is the same: it is impossible to know.
+The answer to all these questions—for everyone who has ever used a computer!—is the same: it is impossible to know.
 
 And that is exactly my point. Because we are all active participants WWIII, some people just don't realize it yet. And no degree of caution is good enough.
 
-## Nothing is Good Enough
+## Nothing Is Good Enough
 
 ![Department of Defense Architecture Framework](/images/dodaf.jpg)
 
@@ -84,7 +84,7 @@ I could write these little nightmares all day. I don't believe these things are 
 
 Things are not going to _stop_ happening. Sharing what you're doing while traveling in 2022 comes with a higher risk profile than I am willing to allow.
 
-## What About Security Through Obscurity?
+## What about Security through Obscurity?
 
 "Security through obscurity," is the philosophical notion that you are safest if you reveal as little information as possible. Secrecy is your primary armor. While appealing on the surface, this has been rejected by military and security professionals for decades. Many of them ascribe to the [NIST](https://en.wikipedia.org/wiki/National_Institute_of_Standards_and_Technology) recommendation:
 

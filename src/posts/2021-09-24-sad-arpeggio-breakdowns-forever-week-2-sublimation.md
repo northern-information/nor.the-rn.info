@@ -37,7 +37,7 @@ Today I meet most of my team in real life for the first time. Highland's been ar
 
 ![Lincoln](/images/sab-lincoln.jpg)
 
-I wake up early and head to O'hare. I'm visiting one of my clients, [History Factory](https://www.historyfactory.com/), in Virginia. One of _their_ clients is Brooks Brothers. I'm shown a perfect replica of Abraham Lincoln's jacket - the one he was wearing when assassinated. Lincoln had custom embroidery work on the inside. A type of personal "geometrie" armor to see him through some of the darkest nights of American history.
+I wake up early and head to O'hare. I'm visiting one of my clients, [History Factory](https://www.historyfactory.com/), in Virginia. One of _their_ clients is Brooks Brothers. I'm shown a perfect replica of Abraham Lincoln's jacket—the one he was wearing when assassinated. Lincoln had custom embroidery work on the inside. A type of personal "geometrie" armor to see him through some of the darkest nights of American history.
 
 ## Day 13: Two of Swords, Judgement, Seven of Cups
 

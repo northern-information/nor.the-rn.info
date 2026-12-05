@@ -47,7 +47,7 @@ Here and there through the various films, characters will make mention of, "wife
 
 The opening scene (and childhood flashbacks) in _Prometheus_ are so out of place they can perhaps be dismissed. The archeologists, appearing to have just come back from company sponsored trip to REI, are happily doing their work among _green_ mountains and _breathable_ air. Notably, this is perhaps the only scene in the entire franchise where individual expression via clothing (unique colors, different styles) appears. Everywhere else it is standard issue fatigues, suits, and uniforms.
 
-## CCK's Video About Berserk, Nietzsche, and Tragedy Made Me Think of You
+## CCK's Video about Berserk, Nietzsche, and Tragedy Made Me Think of You
 
 ![Squid Game](/images/capitalist-nihilism-5.jpg)
 

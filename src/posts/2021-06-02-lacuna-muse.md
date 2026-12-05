@@ -23,7 +23,7 @@ According to dictionary.com:
 > 2. (sometimes lowercase) the goddess or the power regarded as inspiring a poet, artist, thinker, or the like.
 > 3. (lowercase) the genius or powers characteristic of a poet.
 
-When I was just starting out as an artist, my muse was typically a person (read: love interest) or a place (read: desolate midwest vistas sewn together with powerlines). This held more or less true until work begain on the [Trilogy of Trilogies](/2017/12/23/the-trilogy-of-trilogies/). My muse became - vainly - myself. I think. How much can I learn? How much could I push myself? How can I say the thing I've been trying to say?
+When I was just starting out as an artist, my muse was typically a person (read: love interest) or a place (read: desolate midwest vistas sewn together with powerlines). This held more or less true until work begain on the [Trilogy of Trilogies](/2017/12/23/the-trilogy-of-trilogies/). My muse became—vainly—myself. I think. How much can I learn? How much could I push myself? How can I say the thing I've been trying to say?
 
 With this shift I began thinking about myself as the primary audience for my work. And not just my present self, but specifically my future self.
 
