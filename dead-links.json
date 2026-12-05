@@ -19,10 +19,6 @@
     "status": "ENOTFOUND",
     "since": "2026-11-17"
   },
-  "https://cci.dev": {
-    "status": "UND_ERR_CONNECT_TIMEOUT",
-    "since": "2026-12-04"
-  },
   "https://consciouscompanyleadersforum.com/": {
     "status": "ENOTFOUND",
     "since": "2026-11-17"

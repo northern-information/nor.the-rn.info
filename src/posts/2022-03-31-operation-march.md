@@ -15,7 +15,7 @@ I also learned I was hesitant to link out to other media and artists. The "digit
 
 This is another success.
 
-April will be quieter. I've been in a strange place (even for me!) for all of 2022. I made a massive career shift in Q4/Q1 and all my emotions and thoughts have been refracting in novel patterns. The two year anniversary of the pandemic sucker-punched me outta nowhere which also triggered many reveries... So next up is a time of depth. I'm presently working on longer tail projects like [_Coral Carrier Incarnadine_](https://cci.dev) and Continuum Hack. I am consciously entering a season of silence, a shadow zone.
+April will be quieter. I've been in a strange place (even for me!) for all of 2022. I made a massive career shift in Q4/Q1 and all my emotions and thoughts have been refracting in novel patterns. The two year anniversary of the pandemic sucker-punched me outta nowhere which also triggered many reveries... So next up is a time of depth. I'm presently working on longer tail projects like [_Coral Carrier Incarnadine_](https://web.archive.org/web/20230315204924/https://cci.dev/) and Continuum Hack. I am consciously entering a season of silence, a shadow zone.
 
 Thank you for reading,
 

@@ -3,7 +3,7 @@ title: "CCI Update"
 date: 2022-04-23
 ---
 
-Welcome to a leviathan [_Coral Carrier Incarnadine_](https://cci.dev) update!
+Welcome to a leviathan [_Coral Carrier Incarnadine_](https://web.archive.org/web/20230315204924/https://cci.dev/) update!
 
 CCI is an [open source](https://github.com/northern-information/cci) game for the [monome norns](https://monome.org) sound computer in which players lead the CC Incarnadine and her crew of climate-punks, nautical drones, and GMO algae on a mission to heal the desiccated coral reefs.
 

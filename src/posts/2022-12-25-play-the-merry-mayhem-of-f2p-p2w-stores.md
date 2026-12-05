@@ -9,7 +9,7 @@ Free-to-play (F2P) and Pay-to-win (P2W) games are a relatively recent innovation
 
 Like F2P games, P2W games are typically "free" but also contain micro-transactions which yield higher-quality items and abilities. These are always somehow _better than_ their free analogs: guns that shoot further, armor with more hit points, special shoes that make you run faster. You get the idea.
 
-The development of [_Coral Carrier Incarnadine_](https://cci.dev) has lead me down numerous paths of research, and micro-transactions are no exception. In the name of science, I've opened up the Northern Information coffers and gone on a little spending spree. What follows are my discoveries from _Call of Duty® Modern Warfare® II Warzone™ 2.0_, _Fortnite_, and _Magic the Gathering Arena_.
+The development of [_Coral Carrier Incarnadine_](https://web.archive.org/web/20230315204924/https://cci.dev/) has lead me down numerous paths of research, and micro-transactions are no exception. In the name of science, I've opened up the Northern Information coffers and gone on a little spending spree. What follows are my discoveries from _Call of Duty® Modern Warfare® II Warzone™ 2.0_, _Fortnite_, and _Magic the Gathering Arena_.
 
 This is a photojournalism assignment of the dread capital-extraction zones of video games. These "vaporware malls" are corporate virtual-freeholds and panopticons of self-isolation. Our every disembodied-action is surveilled by the builders, but paradoxically, we can't see each other even though we're all passing through the same antechambers to get to the actual game.
 
