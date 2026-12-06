@@ -96,8 +96,8 @@ const collectSitemapUrls = (collection) => {
   for (const item of collection || []) {
     const url = item && item.url
     if (typeof url !== 'string' || !url.startsWith('/')) continue
+    // Pages only: feeds, robots.txt and data files end in neither.
     if (!(url.endsWith('/') || url.endsWith('.html'))) continue
-    if (/\.(xml|txt|json)$/.test(url)) continue
     seen.add(url)
   }
   return [...seen].sort((a, b) => a.localeCompare(b))
