@@ -174,6 +174,36 @@ test('projects: dateRange is "— Present", one year, a range or empty', () => {
   }
 })
 
+test('projects: a project with no releases has no years and an empty dateRange', () => {
+  projectsData.push({ slug: 'no-releases', name: 'No Releases', active: true })
+  try {
+    const project = collections.projects().find((p) => p.slug === 'no-releases')
+    assert.deepEqual(project.releases, [])
+    assert.equal(project.earliestYear, null)
+    assert.equal(project.latestYear, null)
+    assert.equal(project.dateRange, '')
+  } finally {
+    projectsData.pop()
+  }
+})
+
+test('projects: a release with an unparseable date sorts last and adds no year', () => {
+  const real = collections.projects().find((p) => p.slug === 'stuxnet')
+  discography.push({
+    project_slug: 'stuxnet',
+    release_slug: 'undated',
+    released: 'someday',
+  })
+  try {
+    const project = collections.projects().find((p) => p.slug === 'stuxnet')
+    assert.equal(project.releases.at(-1).release_slug, 'undated')
+    assert.equal(project.earliestYear, real.earliestYear)
+    assert.equal(project.latestYear, real.latestYear)
+  } finally {
+    discography.pop()
+  }
+})
+
 // Stand-ins for Eleventy's collection API and its post objects.
 const post = (iso) => ({ date: new Date(iso), iso })
 const collectionApi = (posts) => {

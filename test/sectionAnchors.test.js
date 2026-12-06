@@ -57,6 +57,13 @@ test('the label is the heading text with whitespace collapsed', async () => {
   assert.match(html, /aria-label="Link to section: The Long Now"/)
 })
 
+test('an empty heading with an id still gets its anchor', async () => {
+  const html = await renderAnchors(
+    '<article data-section-anchors="h2"><h2 id="blank"></h2></article>'
+  )
+  assert.match(html, /href="#blank" aria-label="Link to section: "/)
+})
+
 test('the data attribute is removed from the output', async () => {
   const html = await renderAnchors(
     '<article data-section-anchors="h2"><p>No headings.</p></article>'
