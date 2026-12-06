@@ -1,0 +1,235 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import discography from '@tyleretters/discography'
+import projectsData from '../src/data/projects.js'
+import configure from '../eleventy.config.js'
+
+// Run the real config against a stub that records each collection. Every
+// other config call is a no-op (same approach as filters.test.js).
+const collections = {}
+const stubConfig = new Proxy(
+  {},
+  {
+    get: (_, key) =>
+      key === 'addCollection'
+        ? (name, fn) => {
+            collections[name] = fn
+          }
+        : () => {},
+  }
+)
+await configure(stubConfig)
+
+// Worked out here without the config's parseDate: "02025-11-18", partial
+// "02008-??-??" (sorts as January 1st) or a Date.
+const releaseYear = (released) =>
+  released instanceof Date
+    ? released.getUTCFullYear()
+    : Number(
+        String(released)
+          .replace(/^0(\d{4})/, '$1')
+          .slice(0, 4)
+      )
+
+const releaseTime = (released) => {
+  if (released instanceof Date) return released.getTime()
+  const [y, m, d] = String(released)
+    .replace(/^0(\d{4})/, '$1')
+    .split('-')
+    .map((part) => (part.includes('?') ? '01' : part))
+  return Date.UTC(Number(y), Number(m) - 1, Number(d))
+}
+
+const longNow = (year) => String(year).padStart(5, '0')
+
+test('discography: every release, with its slug and canonical project slug', () => {
+  const releases = collections.discography()
+  assert.equal(releases.length, discography.length)
+  for (const release of releases) {
+    assert.equal(
+      release.slug,
+      `${release.project_slug}/${release.release_slug}/`
+    )
+    const owner = projectsData.find((project) =>
+      (project.slugs || [project.slug]).includes(release.project_slug)
+    )
+    assert.equal(
+      release.canonical_project_slug,
+      owner ? owner.slug : release.project_slug,
+      release.slug
+    )
+  }
+})
+
+test('discography: an alias project slug maps to its canonical project', () => {
+  const aliased = collections
+    .discography()
+    .filter(
+      (release) => release.canonical_project_slug !== release.project_slug
+    )
+  assert.ok(aliased.length > 0, 'the data has no aliased releases to check')
+  for (const release of aliased) {
+    const project = projectsData.find(
+      (p) => p.slug === release.canonical_project_slug
+    )
+    assert.ok(project.slugs.includes(release.project_slug), release.slug)
+  }
+})
+
+test('projects: every project in discography is in projects.js', (t) => {
+  // The config only warns about a missing project, and a warning is easy to
+  // miss after a discography bump. Its releases would have no project page.
+  const warn = t.mock.method(console, 'warn', () => {})
+  collections.projects()
+  assert.deepEqual(
+    warn.mock.calls.map((call) => call.arguments),
+    [],
+    'add the missing projects to src/data/projects.js'
+  )
+})
+
+test('projects: the missing-project warning names the slug', (t) => {
+  const warn = t.mock.method(console, 'warn', () => {})
+  discography.push({ project_slug: 'not-a-project', released: '02020-01-01' })
+  try {
+    collections.projects()
+  } finally {
+    discography.pop()
+  }
+  assert.deepEqual(warn.mock.calls[0].arguments, [
+    'WARNING: Missing projects in projects.js:',
+    'not-a-project',
+  ])
+})
+
+test('projects: each project gets its own releases, newest first, with slugs', () => {
+  const projects = collections.projects()
+  assert.equal(projects.length, projectsData.length)
+  for (const project of projects) {
+    const slugs = project.slugs || [project.slug]
+    const expected = discography.filter((r) => slugs.includes(r.project_slug))
+    assert.equal(project.releases.length, expected.length, project.slug)
+    for (const release of project.releases) {
+      assert.ok(slugs.includes(release.project_slug), project.slug)
+      assert.equal(
+        release.slug,
+        `${release.project_slug}/${release.release_slug}/`
+      )
+    }
+    const times = project.releases.map((r) => releaseTime(r.released))
+    for (let i = 1; i < times.length; i++) {
+      assert.ok(times[i - 1] >= times[i], `${project.slug} is out of order`)
+    }
+  }
+})
+
+test('projects: a multi-slug project collects the releases of every slug', () => {
+  const project = collections.projects().find((p) => p.slugs)
+  assert.ok(project, 'the data has no multi-slug project to check')
+  const releaseSlugs = new Set(project.releases.map((r) => r.project_slug))
+  assert.deepEqual([...releaseSlugs].sort(), [...project.slugs].sort())
+})
+
+test('projects: earliest and latest years in Long Now format, partial dates included', () => {
+  for (const project of collections.projects()) {
+    if (!project.releases.length) {
+      assert.equal(project.earliestYear, null, project.slug)
+      assert.equal(project.latestYear, null, project.slug)
+      continue
+    }
+    const years = project.releases.map((r) => releaseYear(r.released))
+    assert.equal(
+      project.earliestYear,
+      longNow(Math.min(...years)),
+      project.slug
+    )
+    assert.equal(project.latestYear, longNow(Math.max(...years)), project.slug)
+  }
+})
+
+test('projects: dateRange is "— Present", one year, a range or empty', () => {
+  const kinds = new Set()
+  for (const project of collections.projects()) {
+    const { earliestYear, latestYear, dateRange } = project
+    let expected
+    if (!earliestYear) expected = ''
+    else if (project.active) expected = `${earliestYear} — Present`
+    else if (earliestYear === latestYear) expected = earliestYear
+    else expected = `${earliestYear} — ${latestYear}`
+    assert.equal(dateRange, expected, project.slug)
+    kinds.add(
+      !earliestYear
+        ? 'empty'
+        : project.active
+          ? 'active'
+          : earliestYear === latestYear
+            ? 'single'
+            : 'range'
+    )
+  }
+  // Every non-empty kind is in the data today. Keep it that way, or this
+  // test no longer covers a branch.
+  for (const kind of ['active', 'single', 'range']) {
+    assert.ok(kinds.has(kind), `no ${kind} project in the data`)
+  }
+})
+
+// Stand-ins for Eleventy's collection API and its post objects.
+const post = (iso) => ({ date: new Date(iso), iso })
+const collectionApi = (posts) => {
+  const globs = []
+  return {
+    globs,
+    getFilteredByGlob: (glob) => {
+      globs.push(glob)
+      return [...posts]
+    },
+  }
+}
+
+test('posts: every file in src/posts/', () => {
+  const posts = [post('2025-01-01T00:00:00Z')]
+  const api = collectionApi(posts)
+  assert.deepEqual(collections.posts(api), posts)
+  assert.deepEqual(api.globs, ['src/posts/*'])
+})
+
+test('postsByYear: Long Now years, newest year first, newest post first', () => {
+  const api = collectionApi([
+    post('2024-03-01T00:00:00Z'),
+    post('2025-06-01T00:00:00Z'),
+    post('2025-02-01T00:00:00Z'),
+    post('2025-11-01T00:00:00Z'),
+  ])
+  const grouped = collections.postsByYear(api)
+  assert.deepEqual(api.globs, ['src/posts/*'])
+  assert.deepEqual(
+    grouped.map(({ year, posts }) => [year, posts.map((p) => p.iso)]),
+    [
+      [
+        '02025',
+        [
+          '2025-11-01T00:00:00Z',
+          '2025-06-01T00:00:00Z',
+          '2025-02-01T00:00:00Z',
+        ],
+      ],
+      ['02024', ['2024-03-01T00:00:00Z']],
+    ]
+  )
+})
+
+test('postsByYear: a post dated January 1st stays in its UTC year', () => {
+  // Midnight UTC on January 1st is still December 31st in the test's
+  // America/Los_Angeles time zone.
+  const grouped = collections.postsByYear(
+    collectionApi([post('2026-01-01T00:00:00Z'), post('2025-12-31T00:00:00Z')])
+  )
+  assert.deepEqual(
+    grouped.map(({ year, posts }) => [year, posts.map((p) => p.iso)]),
+    [
+      ['02026', ['2026-01-01T00:00:00Z']],
+      ['02025', ['2025-12-31T00:00:00Z']],
+    ]
+  )
+})
