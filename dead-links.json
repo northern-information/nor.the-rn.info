@@ -147,10 +147,6 @@
     "status": "ENOTFOUND",
     "since": "2026-11-17"
   },
-  "https://teamgaslight.com/": {
-    "status": "UND_ERR_CONNECT_TIMEOUT",
-    "since": "2026-12-04"
-  },
   "https://twitter.com/argotechnica": {
     "status": 404,
     "since": "2026-11-17"
