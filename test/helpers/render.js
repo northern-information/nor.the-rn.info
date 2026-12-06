@@ -13,7 +13,12 @@ const originalError = (error) =>
 // return its output. `configPath: false` keeps the project's own
 // eleventy.config.js out, so a test sees just the plugin under test. A build
 // error is thrown as the plugin's own error, without Eleventy's console log.
-export async function render(html, configure) {
+// `inputPath` sets the page's URL (`music/index.html` is `/music/`).
+export async function render(
+  html,
+  configure,
+  { inputPath = 'index.html' } = {}
+) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eleventy-test-'))
   try {
     const eleventy = new Eleventy(dir, path.join(dir, '_site'), {
@@ -21,7 +26,7 @@ export async function render(html, configure) {
       quietMode: true,
       config: (eleventyConfig) => {
         configure(eleventyConfig)
-        eleventyConfig.addTemplate('index.html', html)
+        eleventyConfig.addTemplate(inputPath, html)
       },
     })
     eleventy.logger.overrideLogger(silent)
