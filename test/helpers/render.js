@@ -14,16 +14,19 @@ const originalError = (error) =>
 // eleventy.config.js out, so a test sees just the plugin under test. A build
 // error is thrown as the plugin's own error, without Eleventy's console log.
 // `inputPath` sets the page's URL (`music/index.html` is `/music/`).
+// `runMode` is what the `eleventy.after` event reports: "build" for a
+// production build, "serve" for the dev server.
 export async function render(
   html,
   configure,
-  { inputPath = 'index.html' } = {}
+  { inputPath = 'index.html', runMode = 'build' } = {}
 ) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eleventy-test-'))
   try {
     const eleventy = new Eleventy(dir, path.join(dir, '_site'), {
       configPath: false,
       quietMode: true,
+      runMode,
       config: (eleventyConfig) => {
         configure(eleventyConfig)
         eleventyConfig.addTemplate(inputPath, html)
