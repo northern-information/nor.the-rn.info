@@ -319,10 +319,7 @@ export default async (eleventyConfig) => {
   })
 
   // Remote images (release covers on R2) skip imagesPlugin.
-  const defaultImageRender =
-    markdownLib.renderer.rules.image ||
-    ((tokens, idx, options, env, self) =>
-      self.renderToken(tokens, idx, options))
+  const defaultImageRender = markdownLib.renderer.rules.image
   markdownLib.renderer.rules.image = (tokens, idx, options, env, self) => {
     const token = tokens[idx]
     const src = token.attrGet('src') || ''
