@@ -153,3 +153,98 @@ test('replaceLast and removeFirst', () => {
   assert.equal(filters.replaceLast('a/b/c/', '/', ''), 'a/b/c')
   assert.equal(filters.removeFirst('a-b-c', '-'), 'ab-c')
 })
+
+// Stand-ins for collections.all: only `url` is read.
+const pages = (...urls) => urls.map((url) => ({ url }))
+const CANONICAL = 'https://nor.the-rn.info/rm_ation/'
+
+test('sitemapUrls: pages only, deduped, sorted, absolute under the prefix', () => {
+  const collection = [
+    ...pages(
+      '/music/',
+      '/',
+      '/404.html',
+      '/music/',
+      '/about/',
+      // Not pages: feeds and data files, assets, and non-root-relative URLs.
+      '/feed.xml',
+      '/robots.txt',
+      '/data.json',
+      '/styles/site.css',
+      'music/',
+      'https://example.com/'
+    ),
+    { url: false },
+    {},
+    null,
+  ]
+  assert.deepEqual(filters.sitemapUrls(collection, CANONICAL), [
+    'https://nor.the-rn.info/rm_ation/',
+    'https://nor.the-rn.info/rm_ation/404.html',
+    'https://nor.the-rn.info/rm_ation/about/',
+    'https://nor.the-rn.info/rm_ation/music/',
+  ])
+})
+
+test('sitemapUrls: no collection gives no URLs', () => {
+  assert.deepEqual(filters.sitemapUrls(undefined, CANONICAL), [])
+})
+
+test('sitemapTree: nested directories, with a / only on names that have children', () => {
+  const tree = filters.sitemapTree(
+    pages(
+      '/music/stuxnet/',
+      '/',
+      '/about/',
+      '/2025/12/24/resumption/',
+      '/404.html',
+      '/music/',
+      '/feed.xml'
+    )
+  )
+  assert.deepEqual(tree, {
+    name: '/',
+    url: '/',
+    children: [
+      {
+        // A directory with no page of its own has no URL.
+        name: '2025/',
+        url: null,
+        children: [
+          {
+            name: '12/',
+            url: null,
+            children: [
+              {
+                name: '24/',
+                url: null,
+                children: [
+                  {
+                    name: 'resumption',
+                    url: '/2025/12/24/resumption/',
+                    children: [],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      { name: '404.html', url: '/404.html', children: [] },
+      { name: 'about', url: '/about/', children: [] },
+      {
+        name: 'music/',
+        url: '/music/',
+        children: [{ name: 'stuxnet', url: '/music/stuxnet/', children: [] }],
+      },
+    ],
+  })
+})
+
+test('sitemapTree: without a home page the root has no URL', () => {
+  assert.deepEqual(filters.sitemapTree(pages('/about/')), {
+    name: '/',
+    url: null,
+    children: [{ name: 'about', url: '/about/', children: [] }],
+  })
+})
