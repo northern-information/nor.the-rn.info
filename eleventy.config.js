@@ -33,7 +33,11 @@ const LONG_NOW_YEAR_DIGITS = 5
 
 const git = (...args) => {
   try {
-    return execSync(`git ${args.join(' ')}`)
+    // Outside a repository git fails, and the fallback below is the answer:
+    // keep its "not a git repository" message off the console.
+    return execSync(`git ${args.join(' ')}`, {
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
       .toString()
       .trim()
   } catch {
