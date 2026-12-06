@@ -1,17 +1,21 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import configure from '../eleventy.config.js'
+import configure, { getCanonicalProjectSlug } from '../eleventy.config.js'
+import { assetVersion } from '../lib/assetVersion.js'
 
-// Run the real config against a stub that records each filter. Every other
-// config call (plugins, collections, passthrough copies) is a no-op.
+// Run the real config against a stub that records each filter and shortcode.
+// Every other config call (plugins, collections, passthrough copies) is a
+// no-op.
 const filters = {}
+const shortcodes = {}
+const recorders = { addFilter: filters, addShortcode: shortcodes }
 const stubConfig = new Proxy(
   {},
   {
     get: (_, key) =>
-      key === 'addFilter'
+      recorders[key]
         ? (name, fn) => {
-            filters[name] = fn
+            recorders[key][name] = fn
           }
         : () => {},
   }
@@ -97,6 +101,93 @@ test('toAbsoluteUrl and convertHtmlToAbsoluteUrls', () => {
     /srcset="https:\/\/nor\.the-rn\.info\/rm_ation\/a\.png 1x, https:\/\/nor\.the-rn\.info\/rm_ation\/b\.png 2x"/
   )
   assert.match(html, /href="#top"/)
+})
+
+test('convertHtmlToAbsoluteUrls resolves relative URLs against the page', () => {
+  const html = filters.convertHtmlToAbsoluteUrls(
+    '<a href="next/">n</a><a href="../about/">a</a><a href="mailto:x@y.z">m</a>',
+    'https://nor.the-rn.info/rm_ation/blog/'
+  )
+  assert.equal(
+    html,
+    '<a href="https://nor.the-rn.info/rm_ation/blog/next/">n</a>' +
+      '<a href="https://nor.the-rn.info/rm_ation/about/">a</a>' +
+      '<a href="mailto:x@y.z">m</a>'
+  )
+})
+
+test('extractFirstImage returns the first src, or null', () => {
+  assert.equal(
+    filters.extractFirstImage(
+      '<p>x</p><img alt="" src="/a.jpg"><img src="/b.jpg">'
+    ),
+    '/a.jpg'
+  )
+  assert.equal(filters.extractFirstImage("<IMG SRC='/c.png'>"), '/c.png')
+  assert.equal(filters.extractFirstImage('<p>No image.</p>'), null)
+  assert.equal(filters.extractFirstImage(undefined), null)
+})
+
+test('dateToRfc822Utc formats in UTC for the feed', () => {
+  // Midnight UTC is still the day before in the test's time zone.
+  assert.equal(
+    filters.dateToRfc822Utc(new Date('2026-01-01T00:00:00Z')),
+    'Thu, 01 Jan 2026 00:00:00 GMT'
+  )
+})
+
+test('markdown marks remote images eleventy:ignore and leaves local ones for imagesPlugin', () => {
+  const remote = filters.markdown('![Cover](https://assets.the-rn.info/c.jpg)')
+  assert.match(
+    remote,
+    /<img src="https:\/\/assets\.the-rn\.info\/c\.jpg" alt="Cover" eleventy:ignore="">/
+  )
+  const local = filters.markdown('![Photo](/images/photo.jpg)')
+  assert.match(local, /<img src="\/images\/photo\.jpg" alt="Photo">/)
+})
+
+test('getTitle appends the site title, except to the site title itself', () => {
+  assert.equal(shortcodes.getTitle('Music'), 'Music | Northern Information')
+  assert.equal(
+    shortcodes.getTitle('Northern Information'),
+    'Northern Information'
+  )
+  assert.equal(shortcodes.getTitle(''), 'Northern Information')
+  assert.equal(shortcodes.getTitle(undefined), 'Northern Information')
+})
+
+test('assetVersion hashes the files, and a missing file fails except under the dev server', () => {
+  const mode = process.env.ELEVENTY_RUN_MODE
+  try {
+    assert.equal(
+      shortcodes.assetVersion('package.json'),
+      assetVersion('package.json')
+    )
+
+    process.env.ELEVENTY_RUN_MODE = 'build'
+    assert.throws(() => shortcodes.assetVersion('missing.css'), {
+      code: 'ENOENT',
+    })
+
+    // The dev server starts Tailwind and Eleventy at once, so the CSS may not
+    // exist yet.
+    process.env.ELEVENTY_RUN_MODE = 'serve'
+    assert.equal(shortcodes.assetVersion('missing.css'), 'dev')
+  } finally {
+    if (mode === undefined) delete process.env.ELEVENTY_RUN_MODE
+    else process.env.ELEVENTY_RUN_MODE = mode
+  }
+})
+
+test('getCanonicalProjectSlug maps an alias and keeps an unknown slug', () => {
+  assert.equal(
+    getCanonicalProjectSlug(
+      'tyler-etters-and-the-northern-information-movement'
+    ),
+    'northern-information'
+  )
+  assert.equal(getCanonicalProjectSlug('stuxnet'), 'stuxnet')
+  assert.equal(getCanonicalProjectSlug('not-a-project'), 'not-a-project')
 })
 
 test('imageMimeType', () => {
