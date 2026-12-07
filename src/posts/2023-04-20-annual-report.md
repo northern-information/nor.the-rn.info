@@ -97,7 +97,7 @@ I have several collaborations, remixes, and theoretical "bands" in the works, ea
 
 Looking ahead, I expect this coming year to be even more withdrawn.
 
-On a personal level: I'm entering a new season of life and my usual existential reveries are mutating in strange ways. The pandemic and it's chain-reactions were (are) absolutely awful for me. I am still heart broken. The fact we haven't really made time or space to collectively heal - even a little bit - as as society leads me to conclude we never will.
+On a personal level: I'm entering a new season of life and my usual existential reveries are mutating in strange ways. The pandemic and it's chain-reactions were (are) absolutely awful for me. I am still heart broken. The fact we haven't really made time or space to collectively heal—even a little bit—as as society leads me to conclude we never will.
 
 Thank you for following me.
 

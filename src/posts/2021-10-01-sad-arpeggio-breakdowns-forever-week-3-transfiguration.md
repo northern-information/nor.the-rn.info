@@ -49,7 +49,7 @@ Back in Chicago, back to Highland. Jon and I spend the morning reflecting on how
 
 Katie-Sue and I walk down to the lake and smoke a joint. We've had an incredibley challenginging year together keeping Highland running. We make an awesome team.
 
-We walk back to have dinner and pass Central Camera - one of the key locations in the saga of my life. You know that feeling in RPGs where you finally make it back to town so you can go to the inn and all the stores to stock up for your next adventure? Yeah, Central Camera would be my first stop when I get back into the town. Stock up on film and pick up any camera's that got repaired. Window shop for bigger items out of my skill level. It is devastating to see it boarded up.
+We walk back to have dinner and pass Central Camera—one of the key locations in the saga of my life. You know that feeling in RPGs where you finally make it back to town so you can go to the inn and all the stores to stock up for your next adventure? Yeah, Central Camera would be my first stop when I get back into the town. Stock up on film and pick up any camera's that got repaired. Window shop for bigger items out of my skill level. It is devastating to see it boarded up.
 
 ## Day 21: Pocket Universes
 
@@ -69,7 +69,7 @@ No.
 
 No!
 
-This is _my city_ - oh city, my city. I know these roads like the back of my hand. I laugh aloud and [crank up the metal](https://open.spotify.com/playlist/1B6vT0iyiEeQtH0VNgxiPw?si=ac2538e2011145c0). I realize the playlist I've been working on for years is finally complete.
+This is _my city_—oh city, my city. I know these roads like the back of my hand. I laugh aloud and [crank up the metal](https://open.spotify.com/playlist/1B6vT0iyiEeQtH0VNgxiPw?si=ac2538e2011145c0). I realize the playlist I've been working on for years is finally complete.
 
 The city is alive.
 
@@ -85,7 +85,7 @@ This trip is more important than I realize. Than I may ever realize.
 
 The point of the trip has been to continue rebuilding the new in the shell of the old. There has been love and light and support and hope at every step of the way. I cannot emphasize this enough.
 
-I walk back into my hotel and feel like I just got away with something - like I had just run a dungeon 30 levels above myself.
+I walk back into my hotel and feel like I just got away with something—like I had just run a dungeon 30 levels above myself.
 
 ## Day 22: Thin Blue Line
 

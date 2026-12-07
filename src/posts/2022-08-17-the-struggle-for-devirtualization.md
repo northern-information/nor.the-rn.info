@@ -23,7 +23,7 @@ Now, I go into the "office" once a week. Tuesday is the day. I have two accounta
 
 (Ah, that photoshoot three weeks ago is now one-third tucked away...)
 
-Those who entered isolation earliest are more likely to leave the latest. It is simple - they were the most paranoid and/or most at-risk so they're more likely to be the more cautious and alert.
+Those who entered isolation earliest are more likely to leave the latest. It is simple—they were the most paranoid and/or most at-risk so they're more likely to be the more cautious and alert.
 
 (Just because I've seen every science fiction movie ever made doesn't make my paranoia any less valid, thanks.)
 

@@ -11,7 +11,7 @@ I had the pleasure of designing album artwork with [Matt Lowery](https://mattlow
 
 **Who is the work for?** Matt's listeners, who are also my peers and friends.
 
-**What constraints are there?** Matt asked for no type on the cover - a massive challenge for me as typography is one of my favorite tools.
+**What constraints are there?** Matt asked for no type on the cover—a massive challenge for me as typography is one of my favorite tools.
 
 **What medium will the work ultimately be delivered in?** The release was to be both digital and physical. This question is important because it has implications with regard to all the technical, backend stuff (like working in 300 DPI or not.)
 
@@ -25,11 +25,11 @@ I did plenty of sketching and studies. We explored working with AI to create ima
 
 ![Matt Lowery AI](/images/matt-lowery-ai.jpg)
 
-I also like trying mockups of the piece _in situ_ - here we see what an early draft looks like on the [Mystery Circles Bandcamp](https://mysterycircles.bandcamp.com/):
+I also like trying mockups of the piece _in situ_—here we see what an early draft looks like on the [Mystery Circles Bandcamp](https://mysterycircles.bandcamp.com/):
 
 ![Matt Lowery Mockups](/images/matt-lowery-mockups.jpg)
 
-Eventually we landed on watercolors. Here we see the painting that was selected for our final. It is one of about 20. It was important to me to keep this particular piece as "pure" as possible - there is a purity to Matt's music on this release. While I would normally go wild in Photoshop and collage different paintings together, here I instead took a single high-resolution photograph. Inverted the colors. Adjusted levels. Cleaned up a few cat hairs. Done.
+Eventually we landed on watercolors. Here we see the painting that was selected for our final. It is one of about 20. It was important to me to keep this particular piece as "pure" as possible—there is a purity to Matt's music on this release. While I would normally go wild in Photoshop and collage different paintings together, here I instead took a single high-resolution photograph. Inverted the colors. Adjusted levels. Cleaned up a few cat hairs. Done.
 
 ![Matt Lowery Raw](/images/matt-lowery-raw.jpg)
 

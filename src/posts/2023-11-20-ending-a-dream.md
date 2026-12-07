@@ -55,4 +55,4 @@ If the Golden Age of _music_ social media was heralded by the the MySpaces, Disc
 
 Ending a Dream of Slumber is easy. Simply wake up.
 
-Ending a Big Dream - like the American one - is much more fraught. It is difficult to see a result not named _Achievement_ as anything but that shameful one named _Failure_. But if you realize your Big Dream was illusory all along, the kindest thing you can possibly do for yourself is let it go as with haste. And with gratitude.
+Ending a Big Dream—like the American one—is much more fraught. It is difficult to see a result not named _Achievement_ as anything but that shameful one named _Failure_. But if you realize your Big Dream was illusory all along, the kindest thing you can possibly do for yourself is let it go as with haste. And with gratitude.

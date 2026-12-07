@@ -21,6 +21,6 @@ Later that year, as the pandemic raged, the _Applied Sciences & Phantasms Workin
 
 2021 brought about an industrious shift to _Northern Information, LLC_ as I explored various capitalistic ventures with the entity. Now, in 2023, I am in the final steps of dissolving the LLC and I couldn't be more relieved.
 
-_Northern Information_ has always been my icebreaker - my vessel with which to cut through the harsh seas of time. It has served as a beacon, a publishing house, a website, a broadcast station, a band, a company...
+_Northern Information_ has always been my icebreaker—my vessel with which to cut through the harsh seas of time. It has served as a beacon, a publishing house, a website, a broadcast station, a band, a company...
 
 While its callsign and tactics may have changed over the years, its objective has remained ever constant: the future.

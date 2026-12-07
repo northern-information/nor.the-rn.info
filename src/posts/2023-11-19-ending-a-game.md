@@ -19,7 +19,7 @@ And truth be told, I know I could.
 
 But I'd prefer not to.
 
-## The Problems I Don't Want To Solve
+## The Problems I Don't Want to Solve
 
 The game started on [norns](https://monome.org/docs/norns/). I was riding high from the success and popularity of some of my other projects on the platform, so it was a natural choice. But norns isn't a gaming platform, it's a music platform. So I went dutifully to work, excavating and building the foundation for all the myriad of things a game needs to tick. But each brick seemed to spawn the need for two more bricks and I began to grow suspicious.
 

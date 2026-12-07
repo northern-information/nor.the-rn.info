@@ -91,9 +91,9 @@ The wheels are turning with allusions and references to a shared history... but 
 
 What people eat and drink are fundamental building blocks of culture. Each decision is an invitation to establish canon and build a cohesive, living world.
 
-The question becomes one of _resolution_ - how deep do you need to go with the details? Some details write themselves. Others, like this one, spur entire new sub-quests of research.
+The question becomes one of _resolution_—how deep do you need to go with the details? Some details write themselves. Others, like this one, spur entire new sub-quests of research.
 
-One of CCI's fundamental concepts - like [arcologies](https://northern-information.github.io/arcologies-docs), and many of my other pieces - is emergence. Small, seemingly simple decisions that yield massive ramifications later.
+One of CCI's fundamental concepts—like [arcologies](https://northern-information.github.io/arcologies-docs), and many of my other pieces—is emergence. Small, seemingly simple decisions that yield massive ramifications later.
 
 I share this scenario because it reminds me of my favorite bug of all time. It is from [_Dwarf Fortress_](https://bay12games.com/dwarves/). Players were reporting cats getting drunk. No one could figure out why. Then, one of the creators cracked the case:
 

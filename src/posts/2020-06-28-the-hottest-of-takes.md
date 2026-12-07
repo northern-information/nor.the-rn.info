@@ -13,7 +13,7 @@ I, of course, believe that my views are correct. That Black Lives Matter. That L
 
 Life is so terminally short, so unbearably abbreviated. The fact that we as a world are so eager to tear into each other about things like the levels of pigmentation in our epidermis breaks my heart.
 
-Of this I am certain: at some point in the future - if our children are fortunate enough to have a future - this entire saga of 2020 will be omitted from history. On a long enough timeline, it all dissolves into obscurity and irrelevance. It feels important now, but it doesn't matter on a galactic scale.
+Of this I am certain: at some point in the future—if our children are fortunate enough to have a future—this entire saga of 2020 will be omitted from history. On a long enough timeline, it all dissolves into obscurity and irrelevance. It feels important now, but it doesn't matter on a galactic scale.
 
 The death and suffering in America right now with the virus can be completely attributed to a failure of leadership.
 

@@ -5,7 +5,7 @@ date: 2022-12-25
 
 ![Call of Duty MW2, Merry Mayhem](/images/cod-01-merry-mayhem.jpg)
 
-Free-to-play (F2P) and Pay-to-win (P2W) games are a relatively recent innovation in the interactive media space. F2P games allow players to download and play without spending money. But, each time you login, you will be confronted with increasingly elaborate, confounding, and garish online shoppes, hawking virtual wares for your virtual avatar. These items are generally cosmetic or non-functional - they don't give you an edge in gameplay, but they certainly give you a dopamine hit.
+Free-to-play (F2P) and Pay-to-win (P2W) games are a relatively recent innovation in the interactive media space. F2P games allow players to download and play without spending money. But, each time you login, you will be confronted with increasingly elaborate, confounding, and garish online shoppes, hawking virtual wares for your virtual avatar. These items are generally cosmetic or non-functional—they don't give you an edge in gameplay, but they certainly give you a dopamine hit.
 
 Like F2P games, P2W games are typically "free" but also contain micro-transactions which yield higher-quality items and abilities. These are always somehow _better than_ their free analogs: guns that shoot further, armor with more hit points, special shoes that make you run faster. You get the idea.
 
@@ -25,7 +25,7 @@ The only way to launch _Fortnite_ or _Arena_ is via the Epic Games launcher. We'
 
 I click on _Magic: The Gathering Arena_ and eagerly wonder what holiday offers await.
 
-## Magic: the Gathering Arena
+## Magic: The Gathering Arena
 
 ![MTG Arena, Home](/images/arena-01-home.jpg)
 
@@ -105,7 +105,7 @@ Interestingly, literally everything you can spend money on in _Fortnite_ is cosm
 
 ![Fortnite, Buy Levels](/images/fortnite-07-buy-levels.jpg)
 
-Buying levels is another shell game. It unlocks progression in the Battle Pass - a common F2P/P2W paradigm which functions something like a Netflix or Spotify subscription. Buy it at regular intervals to get more stuff, faster.
+Buying levels is another shell game. It unlocks progression in the Battle Pass—a common F2P/P2W paradigm which functions something like a Netflix or Spotify subscription. Buy it at regular intervals to get more stuff, faster.
 
 ![Fortnite, Doom](/images/fortnite-08-doom.jpg)
 
@@ -135,7 +135,7 @@ It is a new day, and I have a new present available to open. I press `Q` to tap 
 
 ![Fortnite, Vinyl](/images/fortnite-14-vinyl.jpg)
 
-My gift is a "vinyl" record. These items allow me to change the music I hear in the lobby. It is depressingly impersonal - I know this is a canned experience for every player. If everyone gets the same things, are they really gifts? I'm not sure.
+My gift is a "vinyl" record. These items allow me to change the music I hear in the lobby. It is depressingly impersonal—I know this is a canned experience for every player. If everyone gets the same things, are they really gifts? I'm not sure.
 
 I realize opening these presents has resulted in a strange type of brand loyalty. Nauseating self-loathing. I've opened more presents from Epic Games than I have from any of my family or loved ones. And Epic has gifted me more presents than I've given...
 
@@ -187,6 +187,6 @@ A headshot is a headshot right?
 
 I used to go to the mall to hang out with friends. Wandering from Hot Topic to Gamestop to the foodcourt. It was fun. Get out there. Be seen. Spend some money. Eat a Sbarro.
 
-With the collapse of IRL shopping and migration to virtual worlds in our plagued times, online stores in games represent a new kind of commons. I've come to appreciate the garish designs and ugly products. I get to play "escape the antechamber" mini-games before each round. Cosmetic items confer social clout: my friends know - as well as one can - how much I spent on my T2 Sarah Connor skin.
+With the collapse of IRL shopping and migration to virtual worlds in our plagued times, online stores in games represent a new kind of commons. I've come to appreciate the garish designs and ugly products. I get to play "escape the antechamber" mini-games before each round. Cosmetic items confer social clout: my friends know—as well as one can—how much I spent on my T2 Sarah Connor skin.
 
 Now if you'll excuse me, I have some shopping to do, and I don't want to miss any holiday deals.

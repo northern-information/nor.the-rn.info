@@ -14,7 +14,7 @@ Recommended listening for this post: [https://northerninformation.bandcamp.com/a
 
 ## Self-Actualization
 
-I first felt the pricklings of the self-actualization tension when I began making art. I've experienced this as an "upward calling" - a sensation that there is a vacuum of a higher self somehow, somewhere, _above_ me. Today, this higher self is a void or an empty soul-mold. A possibility. In the present I never quite fit the void properly, but with enough diligence and chiseling, my soul will be made compatible. I will satisfy the yearning of the void to be filled. I will satisfy the yearning of the self to become. In becoming this higher incarnation of myself, I continue the cycle.
+I first felt the pricklings of the self-actualization tension when I began making art. I've experienced this as an "upward calling"—a sensation that there is a vacuum of a higher self somehow, somewhere, _above_ me. Today, this higher self is a void or an empty soul-mold. A possibility. In the present I never quite fit the void properly, but with enough diligence and chiseling, my soul will be made compatible. I will satisfy the yearning of the void to be filled. I will satisfy the yearning of the self to become. In becoming this higher incarnation of myself, I continue the cycle.
 
 This sounds abstract and metaphysical because my ego is all snarled up with the art, but let us take a simple example: running a six minute mile. This is goal set by runners the world over. It seems impossibly out of reach for many when they start the journey. But they train, set a plan, and one day they make it. Not only do they make it, but others can recognize and celebrate the accomplishment with them. It is a universally understandable achievement.
 
@@ -52,7 +52,7 @@ Watching the cicada crawl out of its shell was one of the most emotional things 
 
 I pride myself in not being superstitious... but years later, during the [Endless Field Saga Tour](/2013/08/19/endless-field-saga-tour/), I found a dead cicada in a parking lot when I got home. I now associate that discovery with the start of a very unpleasant nervous breakdown, series cognitive distortions, and emotional reasonings that took years to untangle. I let the dead cicada become a proxy for me, my dreams, my self-actualization, and all my future soul-molds.
 
-## Almost Over the Hill
+## Almost over the Hill
 
 I'm 32 now. What's "the hill" these days? 40?
 
@@ -72,7 +72,7 @@ It is community, camaraderie, support...
 
 It is one thing to create art. It is another thing entirely to _share_ art.
 
-It takes a degree of ego to share art. It is a spectrum. On one end is selling on the other is offering. I like to think of my art and music as offerings. When I play a show or you listen to my music, I am offering you an experience for you to have. I am holding the space for you to go somewhere you maybe haven't been before. Indeed, we go there together. Sometimes at my shows I invite people to this space, verbally, explicitly. [At my last show](/2018/09/02/orotund-music/) we turned off the lights and I played in near total darkness for 20 people or so. Many complimented me afterwards - they went somewhere in their minds. They experienced something. And we did it together.
+It takes a degree of ego to share art. It is a spectrum. On one end is selling on the other is offering. I like to think of my art and music as offerings. When I play a show or you listen to my music, I am offering you an experience for you to have. I am holding the space for you to go somewhere you maybe haven't been before. Indeed, we go there together. Sometimes at my shows I invite people to this space, verbally, explicitly. [At my last show](/2018/09/02/orotund-music/) we turned off the lights and I played in near total darkness for 20 people or so. Many complimented me afterwards—they went somewhere in their minds. They experienced something. And we did it together.
 
 I like to believe I don't derive pleasure from this solely for my ego, though I certainly acknowledge that happens. I like to believe it really doesn't matter that it was _me_, specifically, that created that pocket universe for 30 minutes one night in Chicago. I like to believe that what matters is a group of people let go for 30 minutes and they did it together.
 
