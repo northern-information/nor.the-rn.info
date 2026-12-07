@@ -339,3 +339,80 @@ test('sitemapTree: without a home page the root has no URL', () => {
     children: [{ name: 'about', url: '/about/', children: [] }],
   })
 })
+
+test('string filters pass a non-string through or return a safe value', () => {
+  for (const value of [undefined, null, 3]) {
+    assert.equal(filters.formatTrackLength(value), value)
+    assert.equal(filters.linkify(value), value)
+    assert.equal(filters.toAbsoluteUrl(value, CANONICAL), value)
+    assert.equal(filters.convertHtmlToAbsoluteUrls(value, CANONICAL), value)
+    assert.equal(filters.replaceLast(value, '/', ''), value)
+    assert.equal(filters.removeFirst(value, '-'), value)
+    assert.equal(filters.extractExcerpt(value), '')
+  }
+  assert.equal(filters.toAbsoluteUrl('', CANONICAL), '')
+})
+
+test('a partial date without a year is invalid', () => {
+  assert.equal(filters.dateToUTCFull('??-??'), '')
+  assert.equal(filters.dateToUTCYear('abcd-??-??'), '')
+  assert.equal(filters.dateToUTCISO('??-??'), '')
+  assert.equal(filters.dateToUTCISO('not a date'), '')
+})
+
+test('linkify leaves a URL without trailing punctuation whole', () => {
+  assert.match(
+    filters.linkify('See https://example.com/a?b=1 now'),
+    /^See <a href="https:\/\/example\.com\/a\?b=1" [^>]*>https:\/\/example\.com\/a\?b=1<\/a> now$/
+  )
+})
+
+test('extractExcerpt decodes hex entities and keeps unknown ones', () => {
+  // &NBSP; is a space (names are case-insensitive), then spaces collapse.
+  assert.equal(
+    filters.extractExcerpt('It&#x27;s &copy; &NBSP;&#8212; &bogus;'),
+    "It's &copy; — &bogus;"
+  )
+})
+
+test('toAbsoluteUrl joins a relative URL to the base with one slash', () => {
+  assert.equal(
+    filters.toAbsoluteUrl('images/x.png', 'https://x.y/rm_ation/'),
+    'https://x.y/rm_ation/images/x.png'
+  )
+})
+
+test('replaceLast leaves a string without the search text unchanged', () => {
+  assert.equal(filters.replaceLast('abc', '/', ''), 'abc')
+})
+
+test('markdown handles an image with no src', () => {
+  assert.match(filters.markdown('![Alt]()'), /<img src="" alt="Alt">/)
+})
+
+test('structuredData leaves out what it cannot fill', () => {
+  const album = filters.structuredData({
+    release: {
+      title: 'Untitled',
+      project: 'Stuxnet',
+      released: 'someday',
+      tracks: [
+        { title: 'No length' },
+        { title: 'Two parts', length: '03:13' },
+        { title: 'Not numbers', length: 'aa:bb:cc' },
+      ],
+    },
+  })
+  assert.equal(album.datePublished, undefined)
+  assert.deepEqual(
+    album.track.map((track) => track.duration),
+    [undefined, undefined, undefined]
+  )
+})
+
+test('structuredData links a project to its website with sameAs', () => {
+  const group = filters.structuredData({
+    project: { name: 'Stuxnet', website: 'https://stuxnet.me' },
+  })
+  assert.deepEqual(group.sameAs, ['https://stuxnet.me'])
+})

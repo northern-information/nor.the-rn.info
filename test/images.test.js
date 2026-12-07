@@ -97,6 +97,21 @@ test('an existing <picture> keeps its attributes', async () => {
   assert.equal(html.match(/<picture/g).length, 1)
 })
 
+test('an existing <picture> without attributes gets a plain <picture>', async () => {
+  const html = await renderImages(
+    '<picture><img src="/images/photo.jpg" alt=""></picture>'
+  )
+  assert.match(html, /^<picture><source type="image\/webp"/)
+  assert.equal(html.match(/<picture/g).length, 1)
+})
+
+test('an <img> without src fails the build', async () => {
+  await assert.rejects(
+    renderImages('<img alt="">'),
+    /<img src=""> is not under \/images\//
+  )
+})
+
 test('eleventy:ignore and data: URIs are kept as written, minus eleventy: attributes', async () => {
   const html = await renderImages(
     '<img src="https://assets.the-rn.info/cover.jpg" alt="" eleventy:ignore>' +
@@ -238,4 +253,13 @@ test('fetchPublic retries 5xx responses and network errors, then gives up', asyn
     message: '/images/photo.jpg: EAI_AGAIN',
   })
   assert.equal(calls, 2)
+
+  // An error without a cause code, such as the 30 second timeout, reports
+  // its message.
+  globalThis.fetch.mock.mockImplementation(async () => {
+    throw new DOMException('The operation timed out.', 'TimeoutError')
+  })
+  await assert.rejects(fetchPublic('/images/photo.jpg', {}, 1), {
+    message: '/images/photo.jpg: The operation timed out.',
+  })
 })

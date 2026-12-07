@@ -138,6 +138,23 @@ test('the dev server processes local images but leaves the manifest alone', asyn
   assert.deepEqual(readManifestFile(), MANIFEST)
 })
 
+test('without src/images/ the manifest keeps its originals and only used entries', async () => {
+  // A fresh clone before `npm run images:download` has no src/images/.
+  const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'images-empty-test-'))
+  process.chdir(empty)
+  try {
+    fs.writeFileSync('images.manifest.json', JSON.stringify(MANIFEST))
+    await renderLocal('<img src="/images/remote-only.jpg" alt="">')
+    assert.deepEqual(readManifestFile(), {
+      originals: ['remote-only.jpg'],
+      images: { '/images/remote-only.jpg': KEPT },
+    })
+  } finally {
+    process.chdir(workDir)
+    fs.rmSync(empty, { recursive: true, force: true })
+  }
+})
+
 test('without process, a local file that is not in the manifest fails the build', async () => {
   await assert.rejects(
     render('<img src="/images/photo.png" alt="">', (eleventyConfig) =>
