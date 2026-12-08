@@ -6,7 +6,7 @@ layout: base.njk
   {%- for release in collections.discography -%}
     {%- if (release.trackIds | length) > 0 -%}
       <div class="mb-4">
-        <span class="font-bold text-yellow-300">{{ release.title }}</span>,
+        <a href="/music/{{ release.slug }}/" class="link-primary font-bold">{{ release.title }}</a>,
         {% for track in release.trackIds -%}
           {{- track -}}
           {%- if not loop.last %}, {% endif -%}
@@ -18,7 +18,7 @@ layout: base.njk
     {%- for track in release.tracks -%}
       {%- if (track.trackIds | length) > 0 -%}
         <div class="mb-4">
-          <span class="font-bold text-yellow-300">{{ track.title }}</span>,
+          <a href="/music/{{ release.slug }}/" class="link-primary font-bold">{{ track.title }}</a>,
           {% for id in track.trackIds -%}
             {{- id -}}
             {%- if not loop.last %}, {% endif -%}
