@@ -11,12 +11,14 @@ eleventyComputed:
     </a>
   </div>
   <div class="px-2 pt-3" data-section-anchors="h3">
-    <time
-      class="font-mono text-sm text-gray-400"
-      datetime="{{ release.released | dateToUTCISO }}"
-    >
-      {{- release.released | dateToUTCFull -}}
-    </time>
+    <div class="flex items-baseline gap-2 font-mono text-sm">
+      <time class="text-gray-400" datetime="{{ release.released | dateToUTCISO }}">
+        {{- release.released | dateToUTCFull -}}
+      </time>
+      {%- set noAiId = 'release' %}
+      {%- set noAiClass = 'ml-auto text-red-400 hover:text-red-500' %}
+      {% include "noAi.njk" %}
+    </div>
     <h1 class="text-4xl font-bold">{{ release.title }}</h1>
     <h2 class="mb-4 text-lg font-bold">
       <a href="/project/{{ release.canonical_project_slug }}/" class="link-primary">{{ release.project }}</a>
