@@ -1,0 +1,21 @@
+<ul>
+  {% for endeavor in endeavors %}
+    <li class="post">
+      <div class="grid grid-cols-1 px-2 md:grid-cols-3 md:px-0">
+        <div class="max-w-none md:pr-4">
+          <span class="font-mono text-sm text-gray-400">
+            {{ endeavor.dates }}
+          </span>
+          <h3 class="mb-4 text-4xl font-bold">{{ endeavor.title }}</h3>
+          {{ endeavor.content | markdown | safe }}
+        </div>
+        <div class="md:col-span-2">
+          <a href="{{ endeavor.image }}">
+            <img src="{{ endeavor.image }}" alt="{{ endeavor.title | escape }}" class="mb-0! h-auto w-full" loading="lazy">
+          </a>
+        </div>
+      </div>
+      <hr class="my-5">
+    </li>
+  {% endfor %}
+</ul>
