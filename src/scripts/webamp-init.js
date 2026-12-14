@@ -133,7 +133,7 @@ async function initWebamp() {
       const { title, artist, album, albumArtUrl } = currentTrack.metaData
       setMediaSession(
         { title, artist, album, artwork: albumArtUrl },
-        webampHandlers,
+        webampHandlers
       )
     }
     webamp.onTrackDidChange((track) => {

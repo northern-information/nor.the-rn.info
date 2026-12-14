@@ -76,30 +76,21 @@ test('discography: an alias project slug maps to its canonical project', () => {
   }
 })
 
-test('projects: every project in discography is in projects.js', (t) => {
-  // The config only warns about a missing project, and a warning is easy to
-  // miss after a discography bump. Its releases would have no project page.
-  const warn = t.mock.method(console, 'warn', () => {})
-  collections.projects()
-  assert.deepEqual(
-    warn.mock.calls.map((call) => call.arguments),
-    [],
+test('projects: every project in discography is in projects.js', () => {
+  // A missing project throws: its releases would have no project page.
+  assert.doesNotThrow(
+    () => collections.projects(),
     'add the missing projects to src/data/projects.js'
   )
 })
 
-test('projects: the missing-project warning names the slug', (t) => {
-  const warn = t.mock.method(console, 'warn', () => {})
+test('projects: a missing project fails the build and names the slug', () => {
   discography.push({ project_slug: 'not-a-project', released: '02020-01-01' })
   try {
-    collections.projects()
+    assert.throws(() => collections.projects(), /not-a-project/)
   } finally {
     discography.pop()
   }
-  assert.deepEqual(warn.mock.calls[0].arguments, [
-    'WARNING: Missing projects in projects.js:',
-    'not-a-project',
-  ])
 })
 
 test('projects: each project gets its own releases, newest first, with slugs', () => {

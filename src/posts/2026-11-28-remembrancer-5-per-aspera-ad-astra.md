@@ -1,5 +1,5 @@
 ---
-title: "REMEMBRANCER 5: \"PER ASPERA AD ASTRA\""
+title: 'REMEMBRANCER 5: "PER ASPERA AD ASTRA"'
 date: 2026-11-28
 ---
 

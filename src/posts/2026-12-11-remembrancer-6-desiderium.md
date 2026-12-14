@@ -1,5 +1,5 @@
 ---
-title: "REMEMBRANCER 6: \"DESIDERIUM\""
+title: 'REMEMBRANCER 6: "DESIDERIUM"'
 date: 2026-12-11
 ---
 

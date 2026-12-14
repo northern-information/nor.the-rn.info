@@ -110,7 +110,7 @@ Use straight quotes (`"` and `'`) in all prose, titles, and data, never curly qu
 
 These rules follow Chicago style and apply to prose posts. Don't change dashes in titles of works or in passages quoted from someone else.
 
-- Use a closed em dash (`—`, no spaces) for a break in a sentence: `Recorded bells from Big Ben—currently under renovation—pealed in the new era.` Never a spaced hyphen (` - `) or a double hyphen (`--`).
+- Use a closed em dash (`—`, no spaces) for a break in a sentence: `Recorded bells from Big Ben—currently under renovation—pealed in the new era.` Never a hyphen with a space on each side, and never a double hyphen (`--`).
 - Drop a comma that would sit before an em dash.
 - Use an en dash (`–`, no spaces) for ranges of numbers, years and times: `1962–2021`, `17:00–19:00 PDT`.
 - Keep hyphens for compound words (`self-actualization`).
