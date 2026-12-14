@@ -16,7 +16,7 @@ Intertext · Digital
 
 ## Notes
 
-<p>None.</p>
+<p>Time, devourer of all things.</p>
 
 ## Credits
 

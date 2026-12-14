@@ -16,7 +16,7 @@ Intertext · Digital
 
 ## Notes
 
-<p>None.</p>
+<p>An empire within an empire.</p>
 
 ## Credits
 

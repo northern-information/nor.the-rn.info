@@ -16,7 +16,7 @@ Intertext · Digital
 
 ## Notes
 
-<p>"Heed," it commands</p><p>"Heed my will"</p><p>"Bleed," it says</p><p>"Bleed you will"</p>
+<p>Fortune favors the bold.</p>
 
 ## Credits
 
