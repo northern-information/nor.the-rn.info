@@ -16,7 +16,7 @@ Intertext · Digital
 
 ## Notes
 
-<p>None.</p>
+<p>Love of fate.</p>
 
 ## Credits
 

@@ -16,7 +16,7 @@ Intertext · Digital
 
 ## Notes
 
-<p>None.</p>
+<p>Through hardships to the stars.</p>
 
 ## Credits
 
