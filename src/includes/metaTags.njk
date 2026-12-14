@@ -6,8 +6,8 @@
   {%- set excerpt = articleHtml | extractExcerpt -%}
 {%- endif -%}
 {%- if not excerpt -%}{%- set excerpt = site.META.DESCRIPTION -%}{%- endif -%}
-{%- set pageTitle = (title + " | " + site.META.TITLE) if (title and title != site.META.TITLE) else site.META.TITLE -%}
-{%- set canonicalUrl = site.META.CANONICAL + (page.url | removeFirst("/")) -%}
+{%- set pageTitle %}{% getTitle title %}{% endset -%}
+{%- set canonicalUrl = site.META.CANONICAL + (page.url | replace("/", "", 1)) -%}
 {%- set ogImageUrl -%}{%- include "ogImage.njk" -%}{%- endset -%}
 {%- if release -%}
   {%- set ogImageAlt = release.title + " cover" -%}
@@ -22,21 +22,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="{{ site.META.THEME_COLOR }}">
+<meta name="theme-color" content="{{ site.META.THEME_COLOR | escape }}">
 <meta name="description" content="{{ excerpt | escape }}">
 <link rel="canonical" href="{{ canonicalUrl }}">
 <meta property="og:title" content="{{ pageTitle | escape }}">
 <meta property="og:site_name" content="{{ site.META.TITLE | escape }}">
-<meta property="og:url" content="{{ canonicalUrl }}">
-<meta property="og:type" content="{% if ogType %}{{ ogType }}{% else %}website{% endif %}">
-<meta property="og:image" content="{{ ogImageUrl }}">
+<meta property="og:url" content="{{ canonicalUrl | escape }}">
+<meta property="og:type" content="{{ (ogType or 'website') | escape }}">
+<meta property="og:image" content="{{ ogImageUrl | escape }}">
 <meta property="og:image:alt" content="{{ ogImageAlt | escape }}">
 <meta property="og:description" content="{{ excerpt | escape }}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ pageTitle | escape }}">
 <meta name="twitter:description" content="{{ excerpt | escape }}">
-<meta name="twitter:image" content="{{ ogImageUrl }}">
+<meta name="twitter:image" content="{{ ogImageUrl | escape }}">
 <meta name="twitter:image:alt" content="{{ ogImageAlt | escape }}">
 <link rel="icon" href="/{{ site.META.FAVICON }}">
 <link rel="apple-touch-icon" href="/{{ site.META.APPLE_TOUCH_ICON }}">

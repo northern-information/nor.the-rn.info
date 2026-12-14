@@ -51,7 +51,7 @@ Maybe I ought to plan a pilgrimage to the 9/11 memorial.
 
 ---
 
-**Addendum**
+## Addendum
 
 It seems either there is something in the air or I'm particularly sensitive to [apophenia](https://en.wikipedia.org/wiki/Apophenia) (again). I read two articles from _Wired_ after I published this that are perfect compliments:
 

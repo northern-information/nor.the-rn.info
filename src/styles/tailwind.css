@@ -178,6 +178,11 @@
     @apply text-yellow-300 underline hover:text-yellow-500 hover:no-underline;
   }
 
+  /* Links on the white footer panels */
+  .link-footer {
+    @apply text-blue-700 underline hover:text-blue-900 hover:no-underline;
+  }
+
   /* Dead external links from lib/deadLinks.js. Red mirrors the yellow link
      style: Red-400 on black is 7.3:1 (AAA) and the Red-500 hover is 5.5:1
      (AA). Keep it off Red-600 (4.4:1).

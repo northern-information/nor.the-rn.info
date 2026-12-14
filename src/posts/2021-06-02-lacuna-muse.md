@@ -6,7 +6,7 @@ date: 2021-06-02
 According to dictionary.com:
 
 > Lacuna
-> _noun, plural_ **la·cu·nae** [*luh*-**kyoo**-nee], **la·cu·nas.**
+> _noun, plural_ **la·cu·nae** [_luh_-**kyoo**-nee], **la·cu·nas.**
 >
 > 1. a gap or missing part, as in a manuscript, series, or logical argument; hiatus.
 > 2. _Anatomy._ one of the numerous minute cavities in the substance of bone, supposed to contain nucleate cells.
@@ -15,11 +15,9 @@ According to dictionary.com:
 > Muse
 > _noun_
 >
-> 1. Classical Mythology.
-
-    - any of a number of sister goddesses, originally given as Aoede (song), Melete (meditation), and Mneme (memory), but latterly and more commonly as the nine daughters of Zeus and Mnemosyne who presided over various arts: Calliope (epic poetry), Clio (history), Erato (lyric poetry), Euterpe (music), Melpomene (tragedy), Polyhymnia (religious music), Terpsichore (dance), Thalia (comedy), and Urania (astronomy); identified by the Romans with the Camenae.
-    - any goddess presiding over a particular art.
-
+> 1. _Classical Mythology._
+>    - any of a number of sister goddesses, originally given as Aoede (song), Melete (meditation), and Mneme (memory), but latterly and more commonly as the nine daughters of Zeus and Mnemosyne who presided over various arts: Calliope (epic poetry), Clio (history), Erato (lyric poetry), Euterpe (music), Melpomene (tragedy), Polyhymnia (religious music), Terpsichore (dance), Thalia (comedy), and Urania (astronomy); identified by the Romans with the Camenae.
+>    - any goddess presiding over a particular art.
 > 2. (sometimes lowercase) the goddess or the power regarded as inspiring a poet, artist, thinker, or the like.
 > 3. (lowercase) the genius or powers characteristic of a poet.
 

@@ -1,0 +1,6 @@
+// Rules are in .markdownlint.jsonc, which the VS Code extension also reads.
+{
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules", "dist", ".claude", ".wrangler"],
+  "gitignore": true,
+}

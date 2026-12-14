@@ -35,7 +35,7 @@ Some of the points I'm most excited about:
 
 What follows is the [combo-README-about page](https://norns.community/about) as it exists today, copied here for posterity:
 
-# welcome to norns.community
+## welcome to norns.community
 
 [norns.community](https://norns.community) is a collection of open source software for the monome [norns](https://monome.org/docs/norns) sound computer.
 
@@ -43,7 +43,7 @@ This document serves as both the `README.md` for [this repository](https://githu
 
 ---
 
-## How do I get my script on norns.community?
+### How do I get my script on norns.community?
 
 After your pull request is merged to the [community catalog](https://github.com/monome/norns-community) it will _automatically appear_ on [norns.community](https://norns.community), provided the default branch of your script's repository is named `main`. The website refreshes nightly at 00:00 UTC, on every merge to its `main` branch, or on demand by admins. [This GitHub action](https://github.com/monome-community/norns-community/actions/workflows/build.yml) has all the details.
 
@@ -61,7 +61,7 @@ For script authors, this means:
 
 ---
 
-## How do I get my README and cover image on norns.community?
+### How do I get my README and cover image on norns.community?
 
 These conventions were designed to "just work" with how most scripts are structured today.
 
@@ -96,7 +96,7 @@ The local archive cache is from norns.community v1.0. It was archived in Februar
 
 ---
 
-## Can I see an example?
+### Can I see an example?
 
 [dronecaster](https://github.com/northern-information/dronecaster) is one of many possible examples of what a compatible script structure might look like:
 
@@ -112,13 +112,13 @@ The local archive cache is from norns.community v1.0. It was archived in Februar
 
 ---
 
-## What if something is wrong?
+### What if something is wrong?
 
 [Please open an issue on GitHub.](https://github.com/monome-community/norns-community/issues)
 
 ---
 
-## How does this site work?
+### How does this site work?
 
 A [curl](https://github.com/monome-community/norns-community/blob/main/01-curl.sh) script fetches our [community catalog](https://github.com/monome/norns-community). A [build](https://github.com/monome-community/norns-community/blob/main/02-build.py) script then uses that data to construct this [Jekyll](https://jekyllrb.com) website. It is hosted with [GitHub pages](https://pages.github.com).
 
@@ -130,11 +130,11 @@ Additionally, these raw resources are available:
 
 ---
 
-## How can I help maintain this website?
+### How can I help maintain this website?
 
 If you want to help maintain this website, you can run it locally and test your changes before submitting a [pull request](https://github.com/monome-community/norns-community/pulls).
 
-### Jekyll (Ruby) / HTML / CSS
+#### Jekyll (Ruby) / HTML / CSS
 
 1. clone repository to your computer
 2. install [Ruby](https://www.ruby-lang.org/en/) and [bundle](https://bundler.io/)
@@ -147,7 +147,7 @@ If you want to help maintain this website, you can run it locally and test your 
 
 This site was built with `ruby 2.7.2p137 (2020-10-01 revision 5445e04352) [arm64-darwin21]`
 
-### TypeScript / JavaScript
+#### TypeScript / JavaScript
 
 There is a single TypeScript file that is used to enable filtering on the "explore" page.
 
@@ -160,20 +160,20 @@ The build process assumes the transpiled JavaScript is already there. Perform al
 
 ---
 
-## Philosophy
+### Philosophy
 
 The architecture and technology of this site was inspired by [permacomputing](https://permacomputing.net/) concepts.
 
 ---
 
-## Links
+### Links
 
 - [monome](https://monome.org)
 - [llllllll](https://llllllll.co)
 
 ---
 
-## Credits
+### Credits
 
 - [tehn](https://github.com/tehn)
 - [tyleretters](https://github.com/tyleretters)

@@ -1,5 +1,5 @@
 ---
-title: "REMEMBRANCER 2: \"IMPERIUM IN IMPERIO\""
+title: 'REMEMBRANCER 2: "IMPERIUM IN IMPERIO"'
 date: 2026-11-06
 ---
 

@@ -25,7 +25,7 @@ Here's to that time I learned what DNS was because I told my client's former dev
 
 Here's to fighting with file permissions and years of SFTP deployments. Here's to still fighting with file permissions after moving to SSH deployments and git. Here's to still not being clear what files should be added to `.gitignore`. Here's to finally realizing (this week) that I could just:
 
-```
+```text
 % wget https://wordpress.org/latest.tar.gz
 % tar -xzf latest.tar.gz
 % mv public_html old && mv wordpress public_html

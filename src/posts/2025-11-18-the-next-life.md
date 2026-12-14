@@ -9,4 +9,4 @@ date: 2025-11-18
 >
 > &mdash; Franz Wright
 
-![](/images/tyler-etters-a-glass-reality.jpg)
+![A lone silhouetted figure under dark trees against a pale blue dusk sky](/images/tyler-etters-a-glass-reality.jpg)

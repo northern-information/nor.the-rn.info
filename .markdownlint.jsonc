@@ -1,0 +1,23 @@
+// Read by markdownlint-cli2 (`npm run lint`) and the VS Code extension.
+{
+  // Prose is not wrapped.
+  "MD013": false,
+  // Adjacent quotations stay separate blockquotes (e.g. two dictionary
+  // entries in a row).
+  "MD028": false,
+  // markdown-it renders HTML in posts (`html: true`). Release notes from the
+  // discography use <p> and <br>.
+  "MD033": {
+    "allowed_elements": [
+      "a",
+      "audio",
+      "br",
+      "div",
+      "iframe",
+      "p",
+      "pre",
+      "source",
+      "video",
+    ],
+  },
+}

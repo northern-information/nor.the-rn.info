@@ -8,7 +8,7 @@ layout: base.njk
       <iframe
         class="aspect-video h-auto w-full"
         src="https://www.youtube.com/embed/{{ video.id }}"
-        title="{{ video.title }}"
+        title="{{ video.title | escape }}"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen

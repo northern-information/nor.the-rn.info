@@ -1,5 +1,5 @@
 ---
-title: "REMEMBRANCER 7: \"TEMPUS EDAX RERUM\""
+title: 'REMEMBRANCER 7: "TEMPUS EDAX RERUM"'
 date: 2026-12-13
 ---
 

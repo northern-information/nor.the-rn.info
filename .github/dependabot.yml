@@ -1,0 +1,33 @@
+# Weekly version updates. package.json pins exact versions, so every bump is
+# a PR that runs check.yml. A new release waits a week (cooldown) before
+# Dependabot proposes it. Security updates skip the cooldown.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      # Our own package: take it the day it ships.
+      exclude:
+        - '@tyleretters/discography'
+    groups:
+      # A discography bump needs `npm run generate-release-posts` (see
+      # scripts/CLAUDE.md), so it gets its own PR.
+      dev-dependencies:
+        patterns:
+          - '*'
+        exclude-patterns:
+          - '@tyleretters/discography'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - '*'

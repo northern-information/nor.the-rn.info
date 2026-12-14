@@ -8,7 +8,7 @@
         <span class="font-mono">02008 &mdash; {{ site.META.YEAR }}</span>
         <a
           href="{{ site.META.CREATIVE_COMMONS }}"
-          class="text-blue-700 underline hover:text-blue-900 hover:no-underline"
+          class="link-footer"
           >CC BY 4.0</a
         >
       </li>
@@ -24,7 +24,7 @@
       <li>
         You Are Here:
         {% set path = (site.META.CANONICAL | replaceLast('/', '')) + page.url %}
-        <a href="{{ path }}" class="text-blue-700 underline hover:text-blue-900 hover:no-underline">
+        <a href="{{ path }}" class="link-footer">
           {{ path }}
         </a>
       </li>
@@ -32,7 +32,7 @@
         RSS Feed:
         <a
           href="{{ site.META.CANONICAL }}{{ site.META.FEED }}"
-          class="text-blue-700 underline hover:text-blue-900 hover:no-underline"
+          class="link-footer"
         >
           {{- site.META.CANONICAL -}}
           {{- site.META.FEED -}}
@@ -42,7 +42,7 @@
         Sitemap:
         <a
           href="{{ site.META.CANONICAL }}sitemap/"
-          class="text-blue-700 underline hover:text-blue-900 hover:no-underline"
+          class="link-footer"
         >
           {{- site.META.CANONICAL -}}sitemap/
         </a>
@@ -51,7 +51,7 @@
         Source Code:
         <a
           href="{{ site.META.GITHUB_URL }}/commit/{{ site.META.GIT_HASH }}"
-          class="font-mono text-blue-700 underline hover:text-blue-900 hover:no-underline"
+          class="font-mono link-footer"
         >
           {{- site.META.GIT_HASH_SHORT -}}
         </a>
@@ -60,7 +60,7 @@
         Discography:
         <a
           href="{{ site.META.DISCOGRAPHY_URL }}"
-          class="font-mono text-blue-700 underline hover:text-blue-900 hover:no-underline"
+          class="font-mono link-footer"
         >
           v
           {{- site.META.DISCOGRAPHY_VERSION -}}

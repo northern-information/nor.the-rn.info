@@ -183,8 +183,12 @@ async function fetchImage(request, url, env, ctx) {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
   }
 
-  // The cache key is the GET form of the request, so HEAD reuses it.
-  const cacheKey = new Request(request.url, { method: 'GET' })
+  // The cache key is the GET form of the request, so HEAD reuses it. It has
+  // no query string: R2 ignores it, and `?x=1`, `?x=2`... must not each miss
+  // the cache and read R2.
+  const cacheUrl = new URL(request.url)
+  cacheUrl.search = ''
+  const cacheKey = new Request(cacheUrl, { method: 'GET' })
   const cache = caches.default
   let response = await cache.match(cacheKey)
 

@@ -32,7 +32,7 @@ I feel hope and solidarity with humanity. I believe we will pass through this an
 
 ---
 
-**Addendum**
+## Addendum
 
 ![2007 Ford Mustang GT & McDonalds](/images/mustang-and-mcdonalds.jpg)
 _2007 Ford Mustang GT & McDonalds_
