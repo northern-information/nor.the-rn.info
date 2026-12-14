@@ -41,12 +41,19 @@ function formatDuration(length) {
   return length.replace(/^00:/, '').replace(/^0/, '')
 }
 
+// A YAML title in double quotes, or in single quotes when it holds a `"` (the
+// CLAUDE.md convention, and what Prettier writes).
+function quoteTitle(title) {
+  if (title.includes('"')) return `'${title.replace(/'/g, "''")}'`
+  return `"${title.replace(/\\/g, '\\\\')}"`
+}
+
 function generatePostContent(release) {
   const lines = []
 
   lines.push('---')
   const title = normalizeUnicode(release.title)
-  lines.push(`title: "${title.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`)
+  lines.push(`title: ${quoteTitle(title)}`)
   lines.push(`date: ${parseReleaseDate(release.released)}`)
   lines.push('---')
   lines.push('')

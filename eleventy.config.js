@@ -1,13 +1,14 @@
 import { EleventyHtmlBasePlugin, IdAttributePlugin } from '@11ty/eleventy'
 import markdownIt from 'markdown-it'
 import { DateTime } from 'luxon'
-import { execSync } from 'child_process'
+import { execFileSync } from 'child_process'
 import implicitFigures from 'markdown-it-implicit-figures'
 import discography from '@tyleretters/discography'
 import memoize from 'memoize'
 import projects from './src/data/projects.js'
 import { existsSync, readFileSync } from 'fs'
 import {
+  IMAGE_MIME_TYPES,
   imagesPlugin,
   OPTIMIZED_DIR,
   OPTIMIZED_URL_PATH,
@@ -18,6 +19,14 @@ import {
 import { sectionAnchorsPlugin } from './lib/sectionAnchors.js'
 import { assetVersion } from './lib/assetVersion.js'
 import { deadLinksPlugin } from './lib/deadLinks.js'
+import {
+  formatUTCFull,
+  formatUTCISO,
+  formatUTCYear,
+  getReleaseTimestamp,
+  getUTCYear,
+  toLongNowYear,
+} from './lib/dates.js'
 
 const discographyPackageJson = JSON.parse(
   readFileSync(
@@ -29,13 +38,11 @@ const discographyPackageJson = JSON.parse(
   )
 )
 
-const LONG_NOW_YEAR_DIGITS = 5
-
 const git = (...args) => {
   try {
     // Outside a repository git fails, and the fallback below is the answer:
     // keep its "not a git repository" message off the console.
-    return execSync(`git ${args.join(' ')}`, {
+    return execFileSync('git', args, {
       stdio: ['ignore', 'pipe', 'ignore'],
     })
       .toString()
@@ -67,7 +74,7 @@ export const META = {
   DISCOGRAPHY_URL: 'https://www.npmjs.com/package/@tyleretters/discography',
   DISCOGRAPHY_VERSION: discographyPackageJson.version,
   TITLE: 'Northern Information',
-  YEAR: String(new Date().getUTCFullYear()).padStart(LONG_NOW_YEAR_DIGITS, '0'),
+  YEAR: toLongNowYear(new Date().getUTCFullYear()),
 }
 
 export const DIRS = {
@@ -79,9 +86,8 @@ export const DIRS = {
   POSTS: 'posts',
 }
 
-export const getReleaseSlug = memoize((release) => {
-  return `${release.project_slug}/${release.release_slug}/`
-})
+const getReleaseSlug = (release) =>
+  `${release.project_slug}/${release.release_slug}/`
 
 // Releases use alias slugs. Project pages exist only for the canonical slug.
 export const getCanonicalProjectSlug = memoize((projectSlug) => {
@@ -150,30 +156,6 @@ const buildSitemapTree = (pathnames) => {
   return finalize(root)
 }
 
-// Accepts frontmatter Dates (midnight UTC), Long Now strings ("02006-01-01")
-// and partial dates ("02006-??-??").
-const parseDate = (date) => {
-  if (date instanceof Date) {
-    const dt = DateTime.fromJSDate(date, { zone: 'utc' })
-    return dt.isValid ? { dt, partial: false } : null
-  }
-  const str = String(date).replace(/^0(\d{4})/, '$1')
-  if (str.includes('??')) {
-    const match = str.match(/^(\d{4})/)
-    return match ? { year: match[1], partial: true } : null
-  }
-  const dt = DateTime.fromISO(str, { zone: 'utc' })
-  return dt.isValid ? { dt, partial: false } : null
-}
-
-// Partial dates sort as January 1st. Unparseable dates sort last (descending).
-const getReleaseTimestamp = (date) => {
-  const parsed = parseDate(date)
-  if (!parsed) return Number.MIN_SAFE_INTEGER
-  if (parsed.partial) return Date.UTC(Number(parsed.year), 0, 1)
-  return parsed.dt.toMillis()
-}
-
 // "00:03:13" -> "PT0H3M13S" (ISO 8601 duration for schema.org).
 const toIsoDuration = (length) => {
   const parts = String(length || '')
@@ -184,15 +166,12 @@ const toIsoDuration = (length) => {
   return `PT${h}H${m}M${s}S`
 }
 
-const toIsoDate = (date) => {
-  const parsed = parseDate(date)
-  if (!parsed) return undefined
-  return parsed.partial ? parsed.year : parsed.dt.toFormat('yyyy-MM-dd')
-}
+// JSON.stringify drops undefined, so an invalid date leaves the key out.
+const toIsoDate = (date) => formatUTCISO(date) || undefined
 
 // schema.org JSON-LD for release, project and post pages. Returns null for
 // other pages. `url` and `image` are absolute.
-export const getStructuredData = ({
+const getStructuredData = ({
   release,
   project,
   isPost,
@@ -278,38 +257,10 @@ export default async (eleventyConfig) => {
     return input.replace(/^00:/, '')
   })
 
-  eleventyConfig.addFilter(
-    'dateToUTCFull',
-    memoize((date) => {
-      const parsed = parseDate(date)
-      if (!parsed) return ''
-      if (parsed.partial) return parsed.year.padStart(LONG_NOW_YEAR_DIGITS, '0')
-      const longNowYear = parsed.dt
-        .toFormat('yyyy')
-        .padStart(LONG_NOW_YEAR_DIGITS, '0')
-      return `${parsed.dt.toFormat('LLLL dd')}, ${longNowYear}`
-    })
-  )
-
-  eleventyConfig.addFilter(
-    'dateToUTCYear',
-    memoize((date) => {
-      const parsed = parseDate(date)
-      if (!parsed) return ''
-      if (parsed.partial) return parsed.year.padStart(LONG_NOW_YEAR_DIGITS, '0')
-      return parsed.dt.toFormat('yyyy').padStart(LONG_NOW_YEAR_DIGITS, '0')
-    })
-  )
-
-  eleventyConfig.addFilter(
-    'dateToUTCISO',
-    memoize((date) => {
-      const parsed = parseDate(date)
-      if (!parsed) return ''
-      if (parsed.partial) return parsed.year
-      return parsed.dt.toFormat('yyyy-MM-dd')
-    })
-  )
+  // UTC date filters (see lib/dates.js).
+  eleventyConfig.addFilter('dateToUTCFull', formatUTCFull)
+  eleventyConfig.addFilter('dateToUTCYear', formatUTCYear)
+  eleventyConfig.addFilter('dateToUTCISO', formatUTCISO)
 
   const markdownLib = markdownIt({
     html: true,
@@ -399,16 +350,7 @@ export default async (eleventyConfig) => {
 
   eleventyConfig.addFilter('imageMimeType', (url) => {
     const ext = String(url).split(/[?#]/)[0].split('.').pop().toLowerCase()
-    const types = {
-      avif: 'image/avif',
-      gif: 'image/gif',
-      jpeg: 'image/jpeg',
-      jpg: 'image/jpeg',
-      png: 'image/png',
-      svg: 'image/svg+xml',
-      webp: 'image/webp',
-    }
-    return types[ext] || 'application/octet-stream'
+    return IMAGE_MIME_TYPES[ext] || 'application/octet-stream'
   })
 
   eleventyConfig.addFilter('dateToRfc822Utc', (dateObj) =>
@@ -455,16 +397,11 @@ export default async (eleventyConfig) => {
     }
   )
 
-  // Nunjucks has no replace_last or remove_first.
+  // Nunjucks `replace` counts matches from the start. It has no replace_last.
   eleventyConfig.addFilter('replaceLast', (s, find, replace) => {
     if (typeof s !== 'string') return s
     const i = s.lastIndexOf(find)
     return i === -1 ? s : s.slice(0, i) + replace + s.slice(i + find.length)
-  })
-
-  eleventyConfig.addFilter('removeFirst', (s, find) => {
-    if (typeof s !== 'string') return s
-    return s.replace(find, '')
   })
 
   // `base` is META.CANONICAL, with the prefix and trailing slash.
@@ -556,12 +493,6 @@ export default async (eleventyConfig) => {
     }))
   })
 
-  const getYearFromDate = (date) => {
-    const parsed = parseDate(date)
-    if (!parsed) return null
-    return parsed.partial ? Number(parsed.year) : parsed.dt.year
-  }
-
   eleventyConfig.addCollection('projects', () => {
     const discographyProjectSlugs = [
       ...new Set(discography.map((r) => r.project_slug)),
@@ -572,10 +503,11 @@ export default async (eleventyConfig) => {
     const missing = discographyProjectSlugs.filter(
       (slug) => !allProjectSlugs.has(slug)
     )
+    // Release pages link to /project/<slug>/, which exists only for the
+    // projects in projects.js.
     if (missing.length > 0) {
-      console.warn(
-        'WARNING: Missing projects in projects.js:',
-        missing.join(', ')
+      throw new Error(
+        `Discography projects missing from src/data/projects.js: ${missing.join(', ')}`
       )
     }
 
@@ -590,18 +522,12 @@ export default async (eleventyConfig) => {
         )
 
       const years = releases
-        .map((r) => getYearFromDate(r.released))
+        .map((r) => getUTCYear(r.released))
         .filter((y) => y !== null)
         .sort((a, b) => a - b)
 
-      const earliestYear =
-        years.length > 0
-          ? String(years[0]).padStart(LONG_NOW_YEAR_DIGITS, '0')
-          : null
-      const latestYear =
-        years.length > 0
-          ? String(years[years.length - 1]).padStart(LONG_NOW_YEAR_DIGITS, '0')
-          : null
+      const earliestYear = years.length > 0 ? toLongNowYear(years[0]) : null
+      const latestYear = years.length > 0 ? toLongNowYear(years.at(-1)) : null
 
       return {
         ...project,
@@ -628,10 +554,7 @@ export default async (eleventyConfig) => {
       `${DIRS.INPUT}/${DIRS.POSTS}/*`
     )
     const grouped = posts.reduce((acc, post) => {
-      const year = String(post.date.getUTCFullYear()).padStart(
-        LONG_NOW_YEAR_DIGITS,
-        '0'
-      )
+      const year = toLongNowYear(post.date.getUTCFullYear())
       if (!acc[year]) {
         acc[year] = []
       }

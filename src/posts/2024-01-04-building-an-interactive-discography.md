@@ -43,7 +43,7 @@ I then wrote a [YML to JSON converter in Python](https://github.com/tyleretters/
 
 I then published the package to NPM. Now, anytime I want to work with my discography I can simply run:
 
-```
+```sh
 npm init
 npm install @tyleretters/discography
 ```

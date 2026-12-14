@@ -12,7 +12,7 @@ eleventyExcludeFromCollections: true
   "authors": [{ "name": {{ site.META.AUTHOR | dump }} }],
   "items": [
     {%- for post in (collections.posts | reverse) -%}
-    {%- set postPath = post.url | removeFirst("/") -%}
+    {%- set postPath = post.url | replace("/", "", 1) -%}
     {%- set absolutePostUrl = site.META.CANONICAL + postPath -%}
     {
       "id": {{ absolutePostUrl | dump }},

@@ -108,7 +108,7 @@ Alas, perhaps a different time line.
 
 Together—for this post would not have been written without knowing you internet folk are out there—we've successfully simplified my formula of terror down to something like:
 
-```
+```text
     Fertile imagination
     31 years of sci-fi media
     Traumas of 21st century

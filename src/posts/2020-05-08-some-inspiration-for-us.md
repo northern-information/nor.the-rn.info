@@ -17,8 +17,7 @@ Brian Crabtree via the [monome](https://monome.org) newsletter:
 
 > The human mind has long grappled with the elusive nature of time: what it is, how to record it, how it regulates life, and whether it exists as a fundamental building block of the universe. This timeline traces our evolving understanding of time through a history of observations in CULTURE, PHYSICS, TIMEKEEPING and BIOLOGY.
 
-["Tech Talk: Inside Joshua Eustis / Telefon Tel Aviv's Sound Lab" (Electronic Beats TV)
-](https://www.youtube.com/watch?v=z5Jv7hzUdTs):
+["Tech Talk: Inside Joshua Eustis / Telefon Tel Aviv's Sound Lab" (Electronic Beats TV)](https://www.youtube.com/watch?v=z5Jv7hzUdTs):
 
 > Telefon Tel Aviv has one of the most intense sound palettes in electronic music – atmospheric, emotive, swirling and intricate, all at the same time. It's striking, then, that surviving member Joshua Eustis, who also records as Sons Of Magdalene and Second Woman, has such a deceptively simple set-up – working from Ableton Live with Max MSP as a further tool. It's a sound lab built to be mobile. For the latest episode of Tech Talk, Telekom Electronic Beats TV spoke to him about his sonic imagination and the equipment and techniques he uses to realise it.
 

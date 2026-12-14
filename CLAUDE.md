@@ -4,7 +4,7 @@ This file provides guidance to Claude Code when working with this repository.
 
 ## Project Overview
 
-**Nunjucks autoescape is disabled** (`setNunjucksEnvironmentOptions({ autoescape: false })` in `eleventy.config.js`). All template inputs come from trusted sources (markdown content, JS data files in `src/data/`, package constants). Even trusted text can contain `"` or `&`, so pipe interpolations through `| escape` wherever they land in an HTML attribute (`alt`, `content`, `data-*`) or an XML text node (`feed.xml`). `extractExcerpt` returns plain text for exactly this reason — escape it at the point of use. If you ever introduce user-supplied input into a template, escape it explicitly with the `| escape` filter.
+**Nunjucks autoescape is disabled** (`setNunjucksEnvironmentOptions({ autoescape: false })` in `eleventy.config.js`). All template inputs come from trusted sources (markdown content, JS data files in `src/data/`, package constants). Even trusted text can contain `"` or `&`, so pipe interpolations through `| escape` wherever they land in an HTML attribute (`alt`, `content`, `data-*`) or an XML text node (`feed.xml`). `extractExcerpt` returns plain text for exactly this reason — escape it at the point of use. If you ever introduce user-supplied input into a template, escape it explicitly with the `| escape` filter. `test/templates.test.js` fails on an unescaped interpolation in a text attribute (`alt`, `title`, `content`, `aria-label`, `placeholder`, `data-*`). Use single quotes for strings inside such an interpolation (`{{ (ogType or 'website') | escape }}`), so the test can read the attribute.
 
 **The site is served from the `/rm_ation/` path prefix.** `PATH_PREFIX` in `eleventy.config.js` is returned as Eleventy's `pathPrefix`, and `EleventyHtmlBasePlugin` rewrites every root-relative `href`/`src`/`srcset` in the HTML output to include it. `dist/` itself stays flat. In production the Cloudflare Worker at `worker/index.js` strips the prefix before forwarding to the `ASSETS` binding. The Eleventy dev server honors `pathPrefix` natively (it redirects `/` to `/rm_ation/`).
 
@@ -26,28 +26,43 @@ Use the exact patch version (e.g. `26.13.1`), never a range or major-only (`^26`
 
 npm 11.19+ (bundled with Node 24.21 and later) blocks dependency install scripts unless they're listed in `allowScripts`. `esbuild`, `workerd`, `@parcel/watcher` and `fsevents` are explicitly denied (`false`) in `package.json` so `npm ci` doesn't warn about them: they fall back to their prebuilt binaries, and `npm run build`, `wrangler dev` and `wrangler deploy` all work without them. A new dependency with an install script will warn again; review it, then run `npm install-scripts deny <pkg>` or `npm install-scripts approve <pkg>`. `approve` won't override an existing `false` entry, so to allow one of the four, change its value to `true` by hand.
 
+## Dependencies
+
+- `package.json` pins exact versions. Add one with `npm install --save-dev --save-exact <pkg>@<version>`.
+- Never delete `package-lock.json`. Regenerating it moves every transitive dependency at once. `npm run clean` keeps it.
+- Dependabot (`.github/dependabot.yml`) opens a weekly grouped PR for npm and for GitHub Actions, one week after a release (`cooldown`). `@tyleretters/discography` gets its own PR with no cooldown: after merging it, run `npm run generate-release-posts` (see `scripts/CLAUDE.md`).
+- Actions are pinned to a commit SHA with the version in a comment. Dependabot updates both.
+- When you bump Wrangler, also move `compatibility_date` in `wrangler.jsonc` forward. Read the [compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/) that turn on between the old and new date, then check the routes with `npm run worker:dev` before you merge.
+- `npm audit` reports a high-severity `picomatch` ReDoS through Eleventy and the Tailwind CLI. No fixed version exists. The globs are ours and run at build time only. Do not `npm audit fix --force`: it downgrades Eleventy.
+
 ## Testing
 
-- `npm test` — unit tests in `test/` (Node's built-in test runner, no framework). `test/filters.test.js` runs the real `eleventy.config.js` against a stub config to get the filters. The script sets `TZ=America/Los_Angeles` so a filter that formats in local time fails.
+- `npm test` — unit tests in `test/` (Node's built-in test runner, no framework). The script sets `TZ=America/Los_Angeles` so a filter that formats in local time fails. A new filter, collection, helper in `lib/`, or Worker route needs a test. Follow the existing stubs:
+  - `test/filters.test.js` runs the real `eleventy.config.js` against a stub config that records filters and collections.
+  - `test/htmlPlugins.test.js` runs a posthtml plugin (`lib/sectionAnchors.js`, `lib/deadLinks.js`) through posthtml, as Eleventy's html transformer does.
+  - `test/worker.test.js` calls the Worker with stub `ASSETS` and `IMAGES` bindings and a `caches.default` backed by a `Map`.
+  - Repository rules are tests too: `test/posts.test.js` (file names, dates, quoted titles), `test/templates.test.js` (`| escape` in text attributes) and `test/typography.test.js` (no curly quotes or ellipsis characters in `src/`).
+- `npm run lint` — ESLint (`eslint.config.js`: Node globals, browser globals for `src/scripts/`, Service Worker globals for `worker/`) and markdownlint (`.markdownlint.jsonc`). Fix the code rather than disabling a rule. For quoted text that must keep its words, wrap it in `<!-- markdownlint-disable RULE -->` and `<!-- markdownlint-enable RULE -->`, because Prettier puts a blank line after a `disable-next-line` comment and breaks it.
+- `npm run pretty:check` — Prettier. `npm run pretty` fixes it. Review its changes to Markdown: it reflows lists and blockquotes, and malformed list markup can change meaning.
 - `npm run check:dist` — run after `npm run build`. `scripts/check-dist.js` fails on asset URLs that do not resolve in `dist/`, image URLs that are not in `images.manifest.json`, `src`, `href` or `srcset` values that point into `src/`, a doubled `/rm_ation/` prefix, and pages built from `CLAUDE.md` or `AGENTS.md`.
 - `npm run links:check` — run by hand after `npm run build`, every few months. `scripts/check-links.js` checks every `<a href>` in `dist/`. Broken internal links and our own external links (`isOwnUrl` in `lib/deadLinks.js`: the-rn.info hosts, our GitHub accounts and Pages) are errors: fix them in the source. Other external links that fail twice go into `dead-links.json` with the date first found. Commit that file. `lib/deadLinks.js` reads it at build time and marks each link red with a ☠ popover. 400/401/403/429 and response timeouts are "unknown" and never marked. A host that never accepts a connection (`UND_ERR_CONNECT_TIMEOUT`, `EHOSTUNREACH`, `ENETUNREACH`) counts as dead. Not part of CI: it makes about 1,800 requests.
 - `npm run check:repo` — `scripts/check-repo.js` fails on tracked files under `src/images/` or `src/img-optimized/`, image files other than the favicon, touch icon and logo, and any tracked file over 1 MB.
-- `.github/workflows/check.yml` runs all three on every PR. `deploy.yml` runs them before `wrangler deploy`.
+- `.github/workflows/check.yml` runs on every PR: `npm audit signatures`, `check:repo`, `lint`, `pretty:check`, `test`, `build` and `check:dist`. `deploy.yml` calls it as a reusable workflow, then builds and runs `wrangler deploy`.
 - `dist/` is not cleaned between builds. Delete it before `check:dist` locally, or stale pages can fail the check.
 
 ## Key Patterns
 
 ### Date Handling
 
-Dates in frontmatter (e.g., `date: 2025-12-24`) are parsed as midnight UTC. To display dates correctly regardless of local timezone, use the UTC date filters defined in `eleventy.config.js` (`dateToUTCYear`, `dateToUTCFull`, `dateToUTCISO`).
+Dates in frontmatter (e.g., `date: 2025-12-24`) are parsed as midnight UTC. To display dates correctly regardless of local timezone, use the UTC date filters (`dateToUTCYear`, `dateToUTCFull`, `dateToUTCISO`) in templates and the helpers in `lib/dates.js` in JavaScript.
 
-All of them go through `parseDate` in `eleventy.config.js`, which accepts JS `Date` objects, ISO strings, 5-digit Long Now years (`02025-11-18`) and partial dates (`02006-??-??`). Reuse it (or `getReleaseTimestamp` for sorting) rather than re-parsing dates by hand.
+All of them go through `parseDate` in `lib/dates.js`, which accepts JS `Date` objects, ISO strings, 5-digit Long Now years (`02025-11-18`) and partial dates (`02006-??-??`). Reuse it (or `getReleaseTimestamp` for sorting, `getUTCYear` for a year) rather than re-parsing dates by hand.
 
-Do NOT use Nunjucks' built-in `date` filter (if used) or JavaScript's `getFullYear()` for post dates as they use local timezone and will show the wrong date for posts near year boundaries. Use `getUTCFullYear()` in JavaScript or the UTC filters in templates.
+Do not format a post date with `getFullYear()`, `toLocaleDateString()` or a date filter from a Nunjucks plugin: they use the local timezone and show the wrong day near a year boundary. Use `getUTCFullYear()` or `lib/dates.js` in JavaScript and the UTC filters in templates.
 
 ### Long Now Year Formatting
 
-Years are displayed in 5-digit Long Now format (e.g., `02025`). The `LONG_NOW_YEAR_DIGITS` constant in `eleventy.config.js` controls padding. Use `padStart(LONG_NOW_YEAR_DIGITS, '0')` in JavaScript.
+Years are displayed in 5-digit Long Now format (e.g., `02025`). `LONG_NOW_YEAR_DIGITS` in `lib/dates.js` controls the padding. Use `toLongNowYear(year)` from there.
 
 ### Directory Data Files
 
@@ -55,7 +70,9 @@ Use `.11tydata.js` files (not `.json`) for Eleventy directory data. JS files sup
 
 ### Blog Posts
 
-Posts are Markdown files in `src/posts/` named `YYYY-MM-DD-slug.md`, with `title` and `date` frontmatter. `layout` is set by `src/posts/posts.11tydata.js` — do not add it to individual posts.
+Posts are Markdown files in `src/posts/` named `YYYY-MM-DD-slug.md`, with `title` and `date` frontmatter. The file name date must equal `date`: the permalink comes from `date`, and `test/posts.test.js` fails when they differ. `layout` is set by `src/posts/posts.11tydata.js` — do not add it to individual posts.
+
+The post layout renders the title as the page's `<h1>`, so headings in a post start at `##`. Use a heading, not a bold line, for a section title: headings get `§` anchors and screen readers can jump between them.
 
 Every `.md` file in `src/posts/` is published as a post, so keep non-post Markdown (including agent instructions) out of that directory.
 
@@ -71,7 +88,7 @@ Don't restyle passages copied from elsewhere, such as the norns.community README
 
 - Capitalize the first and last word always, plus all nouns, verbs (including `is`, `was`, `be`), adjectives, adverbs (including `so`), pronouns (including `it`, `its`, `that`), and subordinating conjunctions (`as`, `than`, `that`, `because`).
 - Lowercase only when _not_ the first or last word: articles (`a`, `an`, `the`), coordinating conjunctions (`and`, `but`, `or`, `nor`, `for`, `so`/`yet` _as conjunctions_), and prepositions regardless of length (`of`, `to`, `in`, `from`, `with`, `upon`, `into`, etc.).
-- Capitalize the first word of a subtitle after a colon (`P(l)ay: The Merry…`).
+- Capitalize the first word of a subtitle after a colon (`P(l)ay: The Merry...`).
 
 **Preserve, don't normalize:**
 
@@ -85,9 +102,9 @@ Don't restyle passages copied from elsewhere, such as the norns.community README
 - Always quote titles. Use double quotes: `title: "Post Title"`.
 - If the title contains a literal `"`, use single quotes instead so the inner quotes don't need escaping: `title: 'Building "norns community"'`.
 
-#### Straight quotes
+#### Straight quotes and ellipses
 
-Use straight quotes (`"` and `'`) in all prose, titles, and data, never curly quotes (`“ ” ‘ ’`). This includes text pasted from elsewhere: straighten the quotes and apostrophes in quoted passages and copied link text. markdown-it's `typographer` option is off, so the site renders quotes exactly as typed.
+Use straight quotes (`"` and `'`) in all prose, titles, and data, never curly quotes (`“ ” ‘ ’`). Write an ellipsis as three periods (`...`), never the ellipsis character (U+2026). This includes text pasted from elsewhere: straighten the quotes and apostrophes and expand the ellipses in quoted passages and copied link text. markdown-it's `typographer` option is off, so the site renders them exactly as typed. `test/typography.test.js` fails on any of these characters in `src/`.
 
 #### Dashes
 
@@ -147,21 +164,21 @@ Result markup comes from the `<script type="text/pagefind-template">` blocks in 
 
 ### Release Post Generation
 
-See `scripts/CLAUDE.md` for the release-post scaffolding workflow (run after bumping the discography devDep).
+See `scripts/CLAUDE.md` for the release-post scaffolding workflow (run after bumping the discography devDep). A discography project missing from `src/data/projects.js` fails the build, because release pages link to its project page.
 
 ### Deployment
 
-The site deploys to a Cloudflare Worker (Workers Static Assets), not Cloudflare Pages.
+The site deploys to a Cloudflare Worker (Workers Static Assets), not Cloudflare Pages. `deploy.yml` reads `CLOUDFLARE_API_TOKEN` from the `production` environment, so only the deploy job can see it.
 
 The Worker entry point (`worker/index.js`) strips `/rm_ation` from prefixed requests and forwards them to the `ASSETS` binding, re-prefixing the `Location` of any redirect ASSETS returns (e.g. `html_handling`'s `/about` → `/about/`) so clients take one hop, not two. It serves `/images/*` and `/img-optimized/*` from the `IMAGES` R2 binding through the edge cache instead.
 
 The Worker also:
 
-- Redirects plain HTTP on `nor.the-rn.info` to HTTPS, and sends the apex and `www.` straight to `https://nor.the-rn.info/rm_ation/`. `localhost` keeps HTTP for `wrangler dev`. HSTS has `includeSubDomains`, so every `the-rn.info` host must serve HTTPS. Links and embeds must use `https:` (`check:dist` fails on `http:`). Link to a Wayback Machine copy if a host has no HTTPS. `test/worker.test.js` covers the redirects and headers.
+- Redirects plain HTTP on `nor.the-rn.info` to HTTPS, and sends the apex and `www.` straight to `https://nor.the-rn.info/rm_ation/`. `localhost` keeps HTTP for `npm run worker:dev`. That script passes `--infer-origin-from-routes=false`: without it, wrangler gives the Worker the production host (`http://nor.the-rn.info`) as the request URL, and every request redirects to itself. HSTS has `includeSubDomains`, so every `the-rn.info` host must serve HTTPS. Links and embeds must use `https:` (`check:dist` fails on `http:`). Link to a Wayback Machine copy if a host has no HTTPS. `test/worker.test.js` covers the redirects and headers.
 - Adds security headers to every response. The CSP is enforced (`CSP_HEADER`), so a host missing from `contentSecurityPolicy` is blocked. Add a new embed or media host to it before you embed it. The policy allows Cloudflare's Web Analytics hosts and carries a per-response nonce, which Cloudflare adds to its injected JavaScript Detections script.
 - Sets `Cache-Control: public, max-age=31536000, immutable` on URLs with a `ver` query value and on `/fonts/*`. Change a font's file name when its content changes. A file without `?ver=` keeps the ASSETS default (`max-age=0, must-revalidate`).
 - The `ver` value comes from the `assetVersion` shortcode (`lib/assetVersion.js`): a hash of the files you pass it, so a deploy that does not change a file keeps it cached. Pass every file the URL serves or imports. Under `wrangler dev`, a changed file needs a full `npm run build` to get a new `ver`. ASSETS ignores the query string, so the `ver` must come from the file it names.
-- Serves `/.well-known/security.txt` on every host from `dist/security.txt` (`src/security.txt.njk`). Its `Expires` value is 364 days after the build, so deploy at least once a year.
+- Serves `/.well-known/security.txt` on every host from `dist/security.txt` (`src/security.txt.njk`). Its `Expires` value is 364 days after the build. `deploy.yml` also runs on the 1st of each month, but GitHub stops scheduled runs after 60 days without a commit, so deploy by hand at least once a year.
 
 Webamp is a devDependency. `eleventy.config.js` copies its bundle to `/scripts/vendor/webamp.mjs`, and `webamp-init.js` imports it with its own `?ver=` value. That value hashes both `webamp-init.js` and the Webamp bundle (`base.njk`), so a Webamp upgrade alone also changes it.
 

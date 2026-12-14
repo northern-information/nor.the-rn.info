@@ -85,7 +85,7 @@ eleventyComputed:
               src="{{ track.mp3_url }}"
               data-title="{{ track.title | escape }}"
               data-artist="{{ track.artist | default(release.project) | escape }}"
-              data-duration="{{ track.length }}"
+              data-duration="{{ track.length | escape }}"
               data-album="{{ release.title | escape }}"
               data-artwork="{{ release.cover_url | escape }}"
             >

@@ -1,5 +1,5 @@
 ---
-title: "REMEMBRANCER 3: \"ATARAXIA\""
+title: 'REMEMBRANCER 3: "ATARAXIA"'
 date: 2026-11-15
 ---
 

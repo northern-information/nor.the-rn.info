@@ -1,5 +1,5 @@
 ---
-title: "REMEMBRANCER 1: \"AMOR FATI\""
+title: 'REMEMBRANCER 1: "AMOR FATI"'
 date: 2026-10-02
 ---
 

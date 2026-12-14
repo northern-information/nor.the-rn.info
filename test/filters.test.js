@@ -240,9 +240,8 @@ test('securityTxtExpires is under a year away, in whole seconds', () => {
   )
 })
 
-test('replaceLast and removeFirst', () => {
+test('replaceLast', () => {
   assert.equal(filters.replaceLast('a/b/c/', '/', ''), 'a/b/c')
-  assert.equal(filters.removeFirst('a-b-c', '-'), 'ab-c')
 })
 
 // Stand-ins for collections.all: only `url` is read.
@@ -347,7 +346,6 @@ test('string filters pass a non-string through or return a safe value', () => {
     assert.equal(filters.toAbsoluteUrl(value, CANONICAL), value)
     assert.equal(filters.convertHtmlToAbsoluteUrls(value, CANONICAL), value)
     assert.equal(filters.replaceLast(value, '/', ''), value)
-    assert.equal(filters.removeFirst(value, '-'), value)
     assert.equal(filters.extractExcerpt(value), '')
   }
   assert.equal(filters.toAbsoluteUrl('', CANONICAL), '')

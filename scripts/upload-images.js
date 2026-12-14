@@ -22,6 +22,7 @@ import { fileURLToPath } from 'url'
 import {
   fetchPublic,
   getManifestFiles,
+  IMAGE_MIME_TYPES,
   OPTIMIZED_URL_PATH,
   R2,
   readManifest,
@@ -35,16 +36,6 @@ const DRY_RUN = process.argv.includes('--dry-run')
 const LOCAL = process.argv.includes('--local')
 const CHECK_CONCURRENCY = 32
 
-const CONTENT_TYPES = {
-  '.avif': 'image/avif',
-  '.gif': 'image/gif',
-  '.jpeg': 'image/jpeg',
-  '.jpg': 'image/jpeg',
-  '.png': 'image/png',
-  '.svg': 'image/svg+xml',
-  '.webp': 'image/webp',
-}
-
 // Derivative names change when the content changes. An original keeps its
 // name when it is replaced, so it gets a short cache lifetime.
 const CACHE_CONTROL = {
@@ -54,7 +45,7 @@ const CACHE_CONTROL = {
 
 const files = getManifestFiles(readManifest(ROOT), ROOT).map((file) => ({
   ...file,
-  contentType: CONTENT_TYPES[path.extname(file.file).toLowerCase()],
+  contentType: IMAGE_MIME_TYPES[path.extname(file.file).slice(1).toLowerCase()],
   cacheControl:
     CACHE_CONTROL[file.isOriginal ? SOURCE_URL_PATH : OPTIMIZED_URL_PATH],
 }))

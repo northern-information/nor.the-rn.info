@@ -109,7 +109,7 @@ async function initWebamp() {
   try {
     const webamp = new Webamp({
       initialTracks: tracks,
-      __initialWindowLayout: {
+      windowLayout: {
         main: { position: { top: 0, left: 0 } },
         equalizer: { position: { top: 116, left: 0 } },
         playlist: { position: { top: 232, left: 0 } },

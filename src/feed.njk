@@ -18,7 +18,7 @@ eleventyExcludeFromCollections: true
     </image>
     {% set sortedPosts = (collections.posts | reverse).slice(0, 10) %}
     {% for post in sortedPosts %}
-    {% set postPath = post.url | removeFirst("/") %}
+    {% set postPath = post.url | replace("/", "", 1) %}
     {% set absolutePostUrl = site.META.CANONICAL + postPath %}
     {% set firstImage = post.content | extractFirstImage %}
     <item>

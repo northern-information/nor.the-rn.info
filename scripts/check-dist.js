@@ -53,7 +53,7 @@ for (const file of files) {
   }
   if (file.endsWith('.html') && !SAFE_PAGE_PATH.test(file)) {
     errors.push(
-      `${file}: page path has characters other than letters, digits, -, _ and /`,
+      `${file}: page path has characters other than letters, digits, -, _ and /`
     )
   }
 }

@@ -163,7 +163,7 @@ Once a feature is complete... Does it work? Is it fun?
 
 ## The Fragmentum
 
-```
+```text
 For the moon never beams, without bringing me dreams
     Of the beautiful Annabel Lee;
 And the stars never rise, but I feel the bright eyes
