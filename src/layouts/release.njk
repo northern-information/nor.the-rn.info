@@ -122,6 +122,22 @@ eleventyComputed:
         {% endfor %}
       </ol>
     {% endif %}
+    {% if (release.videos | length) > 0 %}
+      <h3 class="text-lg font-bold">{% if (release.videos | length) > 1 %}Music Videos{% else %}Music Video{% endif %}</h3>
+      <div class="mb-4 grid gap-4">
+        {% for video in release.videos %}
+          <iframe
+            class="aspect-video h-auto w-full"
+            src="https://www.youtube.com/embed/{{ video.youtube_id }}"
+            title="{{ video.title | escape }} music video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        {% endfor %}
+      </div>
+    {% endif %}
     <h3 class="text-lg font-bold">Notes</h3>
     <div class="release mb-4">{{ release.notes | linkify | safe }}</div>
     <h3 class="text-lg font-bold">Credits</h3>
