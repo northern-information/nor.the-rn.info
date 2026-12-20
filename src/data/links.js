@@ -50,6 +50,7 @@ export default [
   { url: 'https://hasteful.dev', title: 'hasteful' },
   { url: 'https://heavyghost.bandcamp.com', title: 'Heavy Ghost' },
   { url: 'https://100r.co', title: 'Hundred Rabbits' },
+  [ url: 'https://www.ian-blank.com/', title: 'Ian Blank' },
   { url: 'https://www.interdependence.fm', title: 'Interdependence' },
   { url: 'https://jakintosh.com', title: 'jak' },
   { url: 'https://www.thejaymo.net', title: 'Jay Springett' },
