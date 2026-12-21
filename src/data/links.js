@@ -55,6 +55,7 @@ export default [
   { url: 'https://jakintosh.com', title: 'jak' },
   { url: 'https://www.thejaymo.net', title: 'Jay Springett' },
   { url: 'https://jcjcjc.hotglue.me', title: 'JC Leisure' },
+  { url: 'https://sites.google.com/view/mangoslushboba/', title: 'Jennifer Nguyen' },
   { url: 'https://web.archive.org/web/20240112063408/http://systemsapproach.net/', title: 'Jon Cates' },
   { url: 'https://jonrafman.com', title: 'Jon Rafman' },
   { url: 'https://julian-charriere.net', title: 'Julian Charrière' },
