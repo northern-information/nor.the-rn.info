@@ -31,7 +31,7 @@
     "@11ty/eleventy-img": "7.1.1",
     "@eslint/js": "10.0.1",
     "@tailwindcss/cli": "4.3.5",
-    "@tyleretters/discography": "4.1.0",
+    "@tyleretters/discography": "4.1.1",
     "concurrently": "10.1.0",
     "eslint": "10.17.0",
     "globals": "17.15.0",
