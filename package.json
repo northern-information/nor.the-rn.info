@@ -27,7 +27,7 @@
     "worker:deploy": "wrangler deploy"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy": "3.2.0",
     "@11ty/eleventy-img": "7.1.1",
     "@eslint/js": "10.0.1",
     "@tailwindcss/cli": "4.3.5",
@@ -45,12 +45,15 @@
     "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "4.3.5",
     "webamp": "2.3.1",
-    "wrangler": "^4.173.1"
+    "wrangler": "4.177.0"
   },
   "allowScripts": {
     "@parcel/watcher": false,
     "esbuild": false,
     "fsevents": false,
     "workerd": false
+  },
+  "overrides": {
+    "katex": "0.19.4"
   }
 }
