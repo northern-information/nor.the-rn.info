@@ -33,13 +33,13 @@ npm 11.19+ (bundled with Node 24.21 and later) blocks dependency install scripts
 - Dependabot (`.github/dependabot.yml`) opens a weekly grouped PR for npm and for GitHub Actions, one week after a release (`cooldown`). `@tyleretters/discography` gets its own PR with no cooldown: after merging it, run `npm run generate-release-posts` (see `scripts/CLAUDE.md`).
 - Actions are pinned to a commit SHA with the version in a comment. Dependabot updates both.
 - When you bump Wrangler, also move `compatibility_date` in `wrangler.jsonc` forward. Read the [compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/) that turn on between the old and new date, then check the routes with `npm run worker:dev` before you merge.
-- `npm audit` reports a high-severity `picomatch` ReDoS through Eleventy and the Tailwind CLI. No fixed version exists. The globs are ours and run at build time only. Do not `npm audit fix --force`: it downgrades Eleventy.
+- `overrides` pins `katex` to 0.19.4. markdownlint pulls in a vulnerable KaTeX through `micromark-extension-math` but never renders math with it. Drop the override once `micromark-extension-math` depends on a fixed KaTeX. Do not `npm audit fix --force`: it downgrades markdownlint-cli2.
 
 ## Testing
 
 - `npm test` — unit tests in `test/` (Node's built-in test runner, no framework). The script sets `TZ=America/Los_Angeles` so a filter that formats in local time fails. A new filter, collection, helper in `lib/`, or Worker route needs a test. Follow the existing stubs:
   - `test/filters.test.js` runs the real `eleventy.config.js` against a stub config that records filters and collections.
-  - `test/htmlPlugins.test.js` runs a posthtml plugin (`lib/sectionAnchors.js`, `lib/deadLinks.js`) through posthtml, as Eleventy's html transformer does.
+  - `test/htmlPlugins.test.js` runs a posthtml plugin (`lib/sectionAnchors.js`, `lib/deadLinks.js`) through `@11ty/posthtml-core`, as Eleventy's html transformer does.
   - `test/worker.test.js` calls the Worker with stub `ASSETS` and `IMAGES` bindings and a `caches.default` backed by a `Map`.
   - Repository rules are tests too: `test/posts.test.js` (file names, dates, quoted titles), `test/templates.test.js` (`| escape` in text attributes) and `test/typography.test.js` (no curly quotes or ellipsis characters in `src/`).
 - `npm run lint` — ESLint (`eslint.config.js`: Node globals, browser globals for `src/scripts/`, Service Worker globals for `worker/`) and markdownlint (`.markdownlint.jsonc`). Fix the code rather than disabling a rule. For quoted text that must keep its words, wrap it in `<!-- markdownlint-disable RULE -->` and `<!-- markdownlint-enable RULE -->`, because Prettier puts a blank line after a `disable-next-line` comment and breaks it.

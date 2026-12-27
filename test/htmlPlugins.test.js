@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-// Eleventy's html transformer runs these plugins with posthtml (a dependency
-// of @11ty/eleventy).
-import posthtml from 'posthtml'
+// Eleventy's html transformer runs these plugins with @11ty/posthtml-core (a
+// dependency of @11ty/eleventy).
+import posthtml from '@11ty/posthtml-core'
 import { sectionAnchorsPlugin } from '../lib/sectionAnchors.js'
 import { deadLinksPlugin } from '../lib/deadLinks.js'
 
@@ -20,9 +20,10 @@ const transform = async (plugin, options, html, context = {}) => {
     },
     options
   )
-  const result = await posthtml(
-    factories.map((factory) => factory(context))
-  ).process(html)
+  const result = await posthtml({
+    parser: 'htmlparser2',
+    plugins: factories.map((factory) => factory(context)),
+  }).process(html)
   return result.html
 }
 
