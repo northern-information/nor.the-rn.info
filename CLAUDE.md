@@ -162,6 +162,10 @@ Pagefind indexes only `<main data-pagefind-body>` (`base.njk`) and drops pages w
 
 Result markup comes from the `<script type="text/pagefind-template">` blocks in `search.njk`, which use Tailwind classes. Keep them inside `{% raw %}`, because Pagefind's template syntax also uses `{{ }}`. Template markup inherits the `all: initial` values, so set font and color classes on it. Each result link must be an `<a>`, because arrow-key navigation moves between `<a>` elements.
 
+### Chronofile
+
+`/chronofile/` lists every project, playlist and download under the year it began. `lib/chronofile.js` merges `endeavors.js`, `playlists.js` and `resources.js` from `src/data/`. An endeavor's year is the start of its `dates`. A playlist's year is the one its title ends with, or its `year`. A resource needs `year`. Use the year an undated item was first committed. `test/chronofile.test.js` fails on an entry without a year or a type.
+
 ### Release Post Generation
 
 See `scripts/CLAUDE.md` for the release-post scaffolding workflow (run after bumping the discography devDep). A discography project missing from `src/data/projects.js` fails the build, because release pages link to its project page.
@@ -211,4 +215,4 @@ The site follows WCAG 2.1 Level AA with several AAA enhancements:
 - **Color contrast** (Tailwind v4 OKLCH values) - Gray-400 on black (8.1:1 AAA), Yellow-300 links on black (15.9:1 AAA). White text on the Red-600 active and hover states (4.8:1 AA). Keep white text off Red-500 (3.8:1); the footer's Red-500 hover uses black text (5.5:1 AA)
 - **Reduced motion** - `prefers-reduced-motion` disables grain, spectrum, and transition animations (including on pseudo-elements)
 - **Semantic HTML** - Proper landmarks, `<time datetime>` only for machine-readable dates, `aria-current="page"`, `aria-hidden` on decorative elements (`rule.njk`, `spectrum.njk`)
-- **One `<h1>` per page** - The masthead is not a heading. Every layout renders the page's own `<h1>`; layouts without a visible title use `<h1 class="sr-only">{{ title }}</h1>`. Headings don't skip levels (garden items are `<h3>` under section `<h2>`s)
+- **One `<h1>` per page** - The masthead is not a heading. Every layout renders the page's own `<h1>`; layouts without a visible title use `<h1 class="sr-only">{{ title }}</h1>`. Headings don't skip levels (Chronofile entries are `<h3>` under year `<h2>`s)

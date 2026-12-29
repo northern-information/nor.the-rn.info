@@ -71,6 +71,15 @@ test('the old Sound + Process URL redirects to the new one', async () => {
   }
 })
 
+test('the old Data Gardens URL redirects to the Chronofile', async () => {
+  for (const path of ['garden', 'garden/']) {
+    assert.deepEqual(
+      await redirect(`https://nor.the-rn.info/rm_ation/${path}`),
+      [301, 'https://nor.the-rn.info/rm_ation/chronofile/']
+    )
+  }
+})
+
 test('security.txt at the host root is served from /security.txt', async () => {
   const response = await get('https://nor.the-rn.info/.well-known/security.txt')
   assert.equal(response.status, 200)

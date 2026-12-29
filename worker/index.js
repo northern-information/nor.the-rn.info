@@ -15,6 +15,7 @@ const R2_PATHS = {
 // Pages that moved, keyed by the old path without the prefix. A key with `+`
 // needs its `%2B` form too, because URL keeps the encoding the client sent.
 const MOVED = new Map([
+  ['/garden/', '/chronofile/'],
   ['/2022/12/30/sound-+-process/', '/2022/12/30/sound-and-process/'],
   ['/2022/12/30/sound-%2B-process/', '/2022/12/30/sound-and-process/'],
 ])

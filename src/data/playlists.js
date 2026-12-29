@@ -120,6 +120,7 @@ export default [
   },
   {
     title: 'In Which Everything Makes Sense',
+    year: '02025',
     tracks: [
       'Savor The Kill by Darkest Hour',
       'Love As A Weapon by Darkest Hour',
