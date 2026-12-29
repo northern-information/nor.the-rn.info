@@ -1,0 +1,29 @@
+{% if entry.tracks %}
+  <ol>
+    {% for track in entry.tracks %}
+      <li>{{ track }}</li>
+    {% endfor %}
+  </ol>
+{% elif entry.image or entry.logo %}
+  <div class="grid items-start gap-6 md:grid-cols-2">
+    <div>
+      {% if entry.range %}
+        <p class="font-mono text-sm text-gray-400">{{ entry.range }}</p>
+      {% endif %}
+      {% if entry.content %}
+        {{ entry.content | markdown | safe }}
+      {% else %}
+        {% include "chronofileDownload.njk" %}
+      {% endif %}
+    </div>
+    {% if entry.image %}
+      <a href="{{ entry.image }}">
+        <img src="{{ entry.image }}" alt="{{ entry.title | escape }}" class="h-auto w-full" loading="lazy">
+      </a>
+    {% else %}
+      {% include entry.logo %}
+    {% endif %}
+  </div>
+{% else %}
+  {% include "chronofileDownload.njk" %}
+{% endif %}

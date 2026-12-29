@@ -30,8 +30,8 @@ export default [
     match: 'equals',
   },
   {
-    url: '/garden/',
-    label: 'Data Gardens',
+    url: '/chronofile/',
+    label: 'Chronofile',
     match: 'equals',
   },
   {

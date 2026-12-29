@@ -1,0 +1,54 @@
+---
+layout: base.njk
+---
+<header class="grid grid-cols-[1fr_84px] items-start gap-3 px-2 py-7 md:grid-cols-[1fr_170px] md:items-center md:gap-8">
+  <div>
+    <h1 class="mb-4 text-4xl font-bold md:text-5xl">{{ title }}</h1>
+    <dl class="font-mono text-[15px] md:grid md:grid-cols-[max-content_1fr] md:gap-x-6">
+      <dt class="text-gray-400">Subject</dt>
+      <dd class="mb-1.5 md:mb-0">{{ site.META.AUTHOR }}</dd>
+      <dt class="text-gray-400">Unit</dt>
+      <dd class="mb-1.5 md:mb-0">Applied Sciences and Phantasms Working Division</dd>
+      <dt class="text-gray-400">Period</dt>
+      <dd>{{ (chronofile | last).year }} to present</dd>
+    </dl>
+  </div>
+  <img
+    src="/images/akashic.gif"
+    alt="Connectedness Locus Emergency Akashic Records"
+    width="250"
+    height="250"
+    loading="eager"
+    sizes="250px"
+    class="h-auto w-full"
+  >
+</header>
+{% for group in chronofile %}
+  <section class="chronofile-year">
+    <h2 class="sr-only">{{ group.year }}</h2>
+    {% for entry in group.entries %}
+      <details>
+        <summary>
+          <span class="chronofile-row-year font-mono text-sm md:text-base" aria-hidden="true">{{ group.year }}</span>
+          <span class="font-mono text-[13px] text-gray-400 md:text-sm">{{ entry.type }}</span>
+          <h3 class="font-semibold">{{ entry.title }}</h3>
+        </summary>
+        <div class="chronofile-entry">
+          {% include "chronofileEntry.njk" %}
+        </div>
+      </details>
+    {% endfor %}
+  </section>
+{% endfor %}
+<blockquote class="border-t border-stone-100 px-2 pt-8 pb-12 text-lg">
+  <p class="mb-3 max-w-[640px] italic">
+    "A man sets out to draw the world. As the years go by, he peoples a space with images of provinces, kingdoms,
+    mountains, bays, ships, islands, fishes, rooms, instruments, stars, horses, and individuals. A short time before he
+    dies, he discovers that the patient labyrinth of lines traces the lineaments of his own face."
+  </p>
+  —Jorge Luis Borges, <cite>The Aleph and Other Stories</cite>
+</blockquote>
+<p class="mb-0 border-t border-stone-100 px-2 pt-4 pb-6">
+  This page is inspired by Buckminster Fuller's
+  <a href="https://en.wikipedia.org/wiki/Dymaxion_Chronofile" class="link-primary">Dymaxion Chronofile</a>.
+</p>

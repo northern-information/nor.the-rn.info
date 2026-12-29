@@ -145,6 +145,7 @@
     "chemicals.jpg",
     "chicago-from-above.jpg",
     "cicada.jpg",
+    "circular-ruin-2026.png",
     "circular-ruin-dsp.png",
     "claude-exfiltration-1.png",
     "claude-exfiltration-2.png",
@@ -6990,56 +6991,71 @@
         }
       ]
     },
-    "/images/circular-ruin-dsp.png": {
+    "/images/circular-ruin-2026.png": {
       "avif": [
         {
           "width": 400,
-          "height": 448,
-          "url": "/img-optimized/5jdpznGYur-400.avif"
+          "height": 316,
+          "url": "/img-optimized/ogzQu9X9ie-400.avif"
         },
         {
           "width": 800,
-          "height": 897,
-          "url": "/img-optimized/5jdpznGYur-800.avif"
+          "height": 633,
+          "url": "/img-optimized/ogzQu9X9ie-800.avif"
         },
         {
-          "width": 1344,
-          "height": 1507,
-          "url": "/img-optimized/5jdpznGYur-1344.avif"
+          "width": 1600,
+          "height": 1266,
+          "url": "/img-optimized/ogzQu9X9ie-1600.avif"
+        },
+        {
+          "width": 1920,
+          "height": 1520,
+          "url": "/img-optimized/ogzQu9X9ie-1920.avif"
         }
       ],
       "webp": [
         {
           "width": 400,
-          "height": 448,
-          "url": "/img-optimized/5jdpznGYur-400.webp"
+          "height": 316,
+          "url": "/img-optimized/ogzQu9X9ie-400.webp"
         },
         {
           "width": 800,
-          "height": 897,
-          "url": "/img-optimized/5jdpznGYur-800.webp"
+          "height": 633,
+          "url": "/img-optimized/ogzQu9X9ie-800.webp"
         },
         {
-          "width": 1344,
-          "height": 1507,
-          "url": "/img-optimized/5jdpznGYur-1344.webp"
+          "width": 1600,
+          "height": 1266,
+          "url": "/img-optimized/ogzQu9X9ie-1600.webp"
+        },
+        {
+          "width": 1920,
+          "height": 1520,
+          "url": "/img-optimized/ogzQu9X9ie-1920.webp"
         }
       ],
       "png": [
         {
           "width": 400,
-          "height": 448,
-          "url": "/img-optimized/5jdpznGYur-400.png"
+          "height": 316,
+          "url": "/img-optimized/ogzQu9X9ie-400.png"
         },
         {
           "width": 800,
-          "height": 897,
-          "url": "/img-optimized/5jdpznGYur-800.png"
+          "height": 633,
+          "url": "/img-optimized/ogzQu9X9ie-800.png"
         },
         {
-          "width": 1344,
-          "height": 1507,
-          "url": "/img-optimized/5jdpznGYur-1344.png"
+          "width": 1600,
+          "height": 1266,
+          "url": "/img-optimized/ogzQu9X9ie-1600.png"
+        },
+        {
+          "width": 1920,
+          "height": 1520,
+          "url": "/img-optimized/ogzQu9X9ie-1920.png"
         }
       ]
     },

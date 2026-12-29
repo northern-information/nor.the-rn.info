@@ -375,6 +375,71 @@
 }
 
 @layer components {
+  /* Chronofile rows. Each row repeats its year for the hover bar, but only the
+     first row of a year shows it at rest. */
+  .chronofile-year {
+    --year-width: 50px;
+    --type-width: 72px;
+    @apply border-t border-stone-100 md:[--type-width:98px] md:[--year-width:98px];
+
+    details {
+      @apply relative;
+    }
+
+    /* The rule between rows starts at the type column. */
+    details + details::before {
+      content: '';
+      left: calc(var(--year-width) + 1rem);
+      @apply absolute top-0 right-0 border-t border-stone-800;
+    }
+
+    summary {
+      grid-template-columns: var(--year-width) var(--type-width) 1fr;
+      @apply grid cursor-pointer list-none items-baseline gap-2 p-2 hover:bg-red-600 md:gap-3;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:focus-visible {
+        @apply outline-2 -outline-offset-2 outline-yellow-300;
+      }
+    }
+
+    details + details summary:not(:hover, :focus-visible) .chronofile-row-year {
+      visibility: hidden;
+    }
+
+    /* The gray type label is unreadable on red. */
+    summary:hover > * {
+      @apply text-white!;
+    }
+
+    details[open] > summary:not(:hover) h3 {
+      @apply text-yellow-300;
+    }
+  }
+
+  .chronofile-entry {
+    @apply px-2 pt-2 pb-7 md:pl-[228px];
+
+    p {
+      @apply mb-3.5 max-w-[600px];
+    }
+
+    a {
+      @apply text-yellow-300 underline hover:text-yellow-500 hover:no-underline;
+    }
+
+    ol {
+      @apply list-decimal gap-10 pl-7 md:columns-2;
+    }
+
+    li {
+      @apply break-inside-avoid pr-2 marker:font-mono marker:text-gray-400;
+    }
+  }
+
   /* Sitemap directory tree: nodes wired together with branch rails drawn from
      pseudo-elements, echoing a terminal `tree` listing. Leaf pages are yellow
      links; structural directories are dimmed. */
