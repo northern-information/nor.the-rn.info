@@ -410,6 +410,16 @@
       visibility: hidden;
     }
 
+    /* The rules above and below a row start at the type column, so next to
+       the red bar they look like a 1px step. Cover one and hide the other. */
+    summary:hover {
+      @apply relative z-1;
+    }
+
+    details:not([open]):has(> summary:hover) + details::before {
+      @apply hidden;
+    }
+
     /* The gray type label is unreadable on red. */
     summary:hover > * {
       @apply text-white!;
