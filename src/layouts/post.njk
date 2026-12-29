@@ -19,7 +19,7 @@ layout: base.njk
       {% include "noAi.njk" %}
     </div>
     <h1 class="mb-4 text-4xl font-bold">{{ title }}</h1>
-    {{ content | safe }}
+    {{ content }}
   </article>
   {#- Not indexed: every post from a year lists the same titles here. #}
   <aside class="md:col-span-2 xl:col-span-1" aria-label="Related posts from the same year" data-pagefind-ignore="all">

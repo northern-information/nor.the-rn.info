@@ -70,3 +70,11 @@ test('the data attribute is removed from the output', async () => {
   )
   assert.equal(html, '<article><p>No headings.</p></article>')
 })
+
+test('a listed heading without an id gets no anchor', async () => {
+  const html = '<article data-section-anchors="h2"><h2>One</h2></article>'
+  const out = await render(html, (eleventyConfig) =>
+    eleventyConfig.addPlugin(sectionAnchorsPlugin)
+  )
+  assert.equal(out, '<article><h2>One</h2></article>')
+})

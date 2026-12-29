@@ -11,7 +11,6 @@
 
 import fs from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
 import { PATH_PREFIX } from '../eleventy.config.js'
 import {
   getDerivativeUrls,
@@ -20,9 +19,8 @@ import {
   SOURCE_URL_PATH,
 } from '../lib/images.js'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const DIST_DIR = path.join(__dirname, '../dist')
+const ROOT = path.join(import.meta.dirname, '..')
+const DIST_DIR = path.join(ROOT, 'dist')
 
 const ATTR_REGEX = /\b(src|href|srcset)=(["'])(.*?)\2/gi
 // Agent instruction files must never become pages.
@@ -33,7 +31,7 @@ if (!fs.existsSync(DIST_DIR)) {
   process.exit(1)
 }
 
-const manifest = readManifest(path.join(__dirname, '..'))
+const manifest = readManifest(ROOT)
 const r2Urls = new Set([
   ...manifest.originals.map((name) => `${SOURCE_URL_PATH}${name}`),
   ...Object.values(manifest.images).flatMap(getDerivativeUrls),
@@ -83,6 +81,10 @@ for (const file of htmlFiles) {
   if (html.includes(`${PATH_PREFIX}${PATH_PREFIX.slice(1)}`)) {
     errors.push(`${file}: doubled path prefix ${PATH_PREFIX}`)
   }
+
+  // CLAUDE.md: one <h1> per page, sr-only when the layout shows no title.
+  const h1Count = html.match(/<h1\b/g)?.length ?? 0
+  if (h1Count !== 1) errors.push(`${file}: ${h1Count} <h1> elements, not 1`)
 
   for (const [, attr, , value] of html.matchAll(ATTR_REGEX)) {
     const urls =

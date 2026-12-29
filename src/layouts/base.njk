@@ -25,11 +25,9 @@
     {#- Pagefind indexes only data-pagefind-body, and drops pages without it.
         Listing pages set `searchIndex: false`, because they repeat every title. #}
     <main id="main" class="container mx-auto"{% if searchIndex != false %} data-pagefind-body{% endif %}>
-      {{ content | safe }}
+      {{ content }}
     </main>
     {% include "footer.njk" %}
-    {#- webamp-init.js passes its ?ver= to the Webamp bundle, so hash both. #}
     <script type="module" src="/scripts/hover-popovers.js?ver={% assetVersion "src/scripts/hover-popovers.js" %}"></script>
-    <script type="module" src="/scripts/webamp-init.js?ver={% assetVersion "src/scripts/webamp-init.js", "node_modules/webamp/built/webamp.bundle.min.mjs" %}"></script>
   </body>
 </html>

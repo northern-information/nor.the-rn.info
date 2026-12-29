@@ -1,19 +1,20 @@
 {
   "name": "northern-information",
+  "private": true,
   "type": "module",
   "engines": {
     "node": "26.13.1",
-    "npm": ">=10.0.0"
+    "npm": ">=11.19.0"
   },
   "scripts": {
-    "build": "npm run css:build && npx @11ty/eleventy && npm run pagefind",
+    "build": "npm run css:build && eleventy && npm run pagefind",
     "clean": "rm -rf node_modules dist",
-    "css": "npx @tailwindcss/cli -i ./src/styles/tailwind.css -o ./dist/styles/tailwind.css",
+    "css": "tailwindcss -i ./src/styles/tailwind.css -o ./dist/styles/tailwind.css",
     "css:build": "npm run css -- --minify",
     "css:watch": "npm run css -- --watch",
-    "dev": "concurrently 'npx @11ty/eleventy --serve --quiet' 'npm run css:watch'",
+    "dev": "concurrently 'eleventy --serve --quiet' 'npm run css:watch'",
     "generate-release-posts": "node scripts/generate-release-posts.js",
-    "images": "IMAGES_PROCESS=1 npx @11ty/eleventy --quiet && node scripts/upload-images.js",
+    "images": "IMAGES_PROCESS=1 eleventy --quiet && node scripts/upload-images.js",
     "images:download": "node scripts/download-images.js",
     "pagefind": "pagefind --site dist",
     "pretty": "prettier --write .",
@@ -39,7 +40,6 @@
     "markdown-it": "15.0.3",
     "markdown-it-implicit-figures": "0.12.0",
     "markdownlint-cli2": "0.24.2",
-    "memoize": "11.0.0",
     "pagefind": "1.6.0",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",

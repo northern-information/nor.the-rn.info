@@ -4,7 +4,6 @@ import { DateTime } from 'luxon'
 import { execFileSync } from 'child_process'
 import implicitFigures from 'markdown-it-implicit-figures'
 import discography from '@tyleretters/discography'
-import memoize from 'memoize'
 import projects from './src/data/projects.js'
 import { existsSync, readFileSync } from 'fs'
 import {
@@ -90,15 +89,11 @@ const getReleaseSlug = (release) =>
   `${release.project_slug}/${release.release_slug}/`
 
 // Releases use alias slugs. Project pages exist only for the canonical slug.
-export const getCanonicalProjectSlug = memoize((projectSlug) => {
-  for (const project of projects) {
-    const allSlugs = project.slugs || [project.slug]
-    if (allSlugs.includes(projectSlug)) {
-      return project.slug
-    }
-  }
-  return projectSlug
-})
+const getProjectSlugs = (project) => project.slugs || [project.slug]
+
+export const getCanonicalProjectSlug = (projectSlug) =>
+  projects.find((project) => getProjectSlugs(project).includes(projectSlug))
+    ?.slug ?? projectSlug
 
 // Sorted, unprefixed page URLs for the XML and HTML sitemaps.
 const collectSitemapUrls = (collection) => {
@@ -282,12 +277,7 @@ export default async (eleventyConfig) => {
 
   eleventyConfig.setLibrary('md', markdownLib)
 
-  eleventyConfig.addFilter(
-    'markdown',
-    memoize((content) => {
-      return markdownLib.render(content)
-    })
-  )
+  eleventyConfig.addFilter('markdown', (content) => markdownLib.render(content))
 
   const linkifyUrl = (url) => {
     const trailingPunct = /[.,;:!?)]+$/
@@ -426,9 +416,7 @@ export default async (eleventyConfig) => {
     rootDir: new URL('.', import.meta.url).pathname,
   })
 
-  eleventyConfig.addPlugin(EleventyHtmlBasePlugin, {
-    extensions: 'html,md,css',
-  })
+  eleventyConfig.addPlugin(EleventyHtmlBasePlugin)
 
   // A production build reads only images.manifest.json (see lib/images.js).
   const isServe = process.env.ELEVENTY_RUN_MODE === 'serve'
@@ -497,9 +485,7 @@ export default async (eleventyConfig) => {
     const discographyProjectSlugs = [
       ...new Set(discography.map((r) => r.project_slug)),
     ]
-    const allProjectSlugs = new Set(
-      projects.flatMap((p) => (p.slugs ? p.slugs : [p.slug]))
-    )
+    const allProjectSlugs = new Set(projects.flatMap(getProjectSlugs))
     const missing = discographyProjectSlugs.filter(
       (slug) => !allProjectSlugs.has(slug)
     )
@@ -512,7 +498,7 @@ export default async (eleventyConfig) => {
     }
 
     return projects.map((project) => {
-      const matchSlugs = project.slugs || [project.slug]
+      const matchSlugs = getProjectSlugs(project)
       const releases = discography
         .filter((r) => matchSlugs.includes(r.project_slug))
         .map((r) => ({ ...r, slug: getReleaseSlug(r) }))
@@ -545,22 +531,15 @@ export default async (eleventyConfig) => {
     })
   })
 
-  eleventyConfig.addCollection('posts', (collectionApi) => {
-    return collectionApi.getFilteredByGlob(`${DIRS.INPUT}/${DIRS.POSTS}/*`)
-  })
+  const getPosts = (collectionApi) =>
+    collectionApi.getFilteredByGlob(`${DIRS.INPUT}/${DIRS.POSTS}/*`)
+
+  eleventyConfig.addCollection('posts', getPosts)
 
   eleventyConfig.addCollection('postsByYear', (collectionApi) => {
-    const posts = collectionApi.getFilteredByGlob(
-      `${DIRS.INPUT}/${DIRS.POSTS}/*`
+    const grouped = Object.groupBy(getPosts(collectionApi), (post) =>
+      toLongNowYear(post.date.getUTCFullYear())
     )
-    const grouped = posts.reduce((acc, post) => {
-      const year = toLongNowYear(post.date.getUTCFullYear())
-      if (!acc[year]) {
-        acc[year] = []
-      }
-      acc[year].push(post)
-      return acc
-    }, {})
 
     return Object.entries(grouped)
       .map(([year, posts]) => ({

@@ -5,10 +5,10 @@ import path from 'path'
 
 // markdown-it's typographer is off, so the site renders these exactly as
 // typed. CLAUDE.md asks for straight quotes and three periods instead.
-const FORBIDDEN = /[‘’“”…]/
+const FORBIDDEN = /[‘’“”…]|&(?:[lr][sd]quo|hellip);/
 const TEXT_FILE = /\.(css|js|json|md|njk|txt)$/
 
-test('src/ has no curly quotes or ellipsis characters', () => {
+test('src/ has no curly quotes or ellipsis characters, typed or as HTML entities', () => {
   const srcDir = new URL('../src/', import.meta.url).pathname
   const problems = fs
     .readdirSync(srcDir, { recursive: true })

@@ -18,7 +18,6 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 import { execFileSync } from 'child_process'
-import { fileURLToPath } from 'url'
 import {
   fetchPublic,
   getManifestFiles,
@@ -29,8 +28,7 @@ import {
   SOURCE_URL_PATH,
 } from '../lib/images.js'
 
-const __filename = fileURLToPath(import.meta.url)
-const ROOT = path.join(path.dirname(__filename), '..')
+const ROOT = path.join(import.meta.dirname, '..')
 
 const DRY_RUN = process.argv.includes('--dry-run')
 const LOCAL = process.argv.includes('--local')

@@ -25,7 +25,6 @@
 import { execFileSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
 import { META, PATH_PREFIX } from '../eleventy.config.js'
 import {
   DEAD_LINKS_FILE,
@@ -34,7 +33,7 @@ import {
   readDeadLinks,
 } from '../lib/deadLinks.js'
 
-const ROOT_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
+const ROOT_DIR = path.join(import.meta.dirname, '..')
 const DIST_DIR = path.join(ROOT_DIR, 'dist')
 const SITE_ORIGIN = new URL(META.CANONICAL).origin
 const TODAY = new Date().toISOString().slice(0, 10)

@@ -24,7 +24,7 @@ eleventyExcludeFromCollections: true
     <item>
       <title>{{ post.data.title | escape }}</title>
       <link>{{ absolutePostUrl }}</link>
-      <description><![CDATA[{{ post.content | convertHtmlToAbsoluteUrls(absolutePostUrl) | replace("]]>", "]]]]><![CDATA[>") | safe }}]]></description>
+      <description><![CDATA[{{ post.content | convertHtmlToAbsoluteUrls(absolutePostUrl) | replace("]]>", "]]]]><![CDATA[>") }}]]></description>
       <pubDate>{{ post.date | dateToRfc822Utc }}</pubDate>
       <dc:creator>{{ site.META.AUTHOR | escape }}</dc:creator>
       <guid>{{ absolutePostUrl }}</guid>

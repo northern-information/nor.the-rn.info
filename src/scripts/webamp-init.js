@@ -63,7 +63,6 @@ function initNativeMediaSession(audioElements) {
 }
 
 async function initWebamp() {
-  // Release pages only.
   const target = document.getElementById('webamp-target')
   if (!target) return
 
@@ -74,7 +73,7 @@ async function initWebamp() {
 
   let Webamp
   try {
-    // This module's `?ver=` hashes both files (base.njk), so pass it on.
+    // This module's `?ver=` hashes both files (release.njk), so pass it on.
     const { search } = new URL(import.meta.url)
     const module = await import(`./vendor/webamp.mjs${search}`)
     Webamp = module.default

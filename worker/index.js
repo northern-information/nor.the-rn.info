@@ -74,17 +74,23 @@ function isVersioned(url) {
 export default {
   async fetch(request, env, ctx) {
     const response = await route(request, env, ctx)
-    const headers = new Headers(response.headers)
-    for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
-      headers.set(name, value)
-    }
-    headers.set(CSP_HEADER, contentSecurityPolicy(createNonce()))
-    return new Response(response.body, {
-      status: response.status,
-      statusText: response.statusText,
-      headers,
+    return withHeaders(response, {
+      ...SECURITY_HEADERS,
+      [CSP_HEADER]: contentSecurityPolicy(createNonce()),
     })
   },
+}
+
+// A copy of the response with these headers set. Fetched responses are
+// immutable.
+function withHeaders(response, values) {
+  const headers = new Headers(response.headers)
+  for (const [name, value] of Object.entries(values)) headers.set(name, value)
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  })
 }
 
 async function route(request, env, ctx) {
@@ -136,13 +142,7 @@ async function route(request, env, ctx) {
 // ASSETS sends `max-age=0, must-revalidate` for every file.
 function withCacheControl(response, url) {
   if (!response.ok || !isVersioned(url)) return response
-  const headers = new Headers(response.headers)
-  headers.set('Cache-Control', IMMUTABLE)
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  })
+  return withHeaders(response, { 'Cache-Control': IMMUTABLE })
 }
 
 // ASSETS issues its own redirects (e.g. `/about` -> `/about/` via
@@ -160,14 +160,7 @@ function withPrefixedLocation(response, requestUrl) {
     return response
   }
   target.pathname = `${PREFIX}${target.pathname}`
-
-  const headers = new Headers(response.headers)
-  headers.set('Location', target.toString())
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  })
+  return withHeaders(response, { Location: target.toString() })
 }
 
 // Serve a site image from R2 through the edge cache. Returns null when the
