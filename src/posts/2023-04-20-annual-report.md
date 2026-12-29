@@ -81,7 +81,7 @@ I played my first show since the pandemic started at [The Love Song](https://www
 
 ## Stealth Tech Projects
 
-[Rylee](https://ryleealanza.org/) and I are working on something special for norns.
+Rylee and I are working on something special for norns.
 
 [Jordan](https://norns.community/en/authors/eigen), [Brian](https://nnnnnnnn.co), [Dan](https://dndrks.bandcamp.com/album/mirrored-heart) and I are working on [norns.community](https://norns.community) version 2.0. [See my writeup on version 1.0 here.](/2021/04/09/building-norns-community/)
 
