@@ -166,6 +166,15 @@ Result markup comes from the `<script type="text/pagefind-template">` blocks in 
 
 `/chronofile/` lists every project, playlist and download under the year it began. `lib/chronofile.js` merges `endeavors.js`, `playlists.js` and `resources.js` from `src/data/`. An endeavor's year is the start of its `dates`. A playlist's year is the one its title ends with, or its `year`. A resource needs `year`. Use the year an undated item was first committed. `test/chronofile.test.js` fails on an entry without a year or a type.
 
+### Radio
+
+`src/includes/radioBar.njk` puts two channels under the nav on every page: 1 is the mixes, 2 is every other release with MP3s. There is no stream. `lib/radio.js` lays the MP3s end to end in a loop (`/radio.json`), and `src/scripts/radio.js` works out from the UTC clock which file is on air and at what second, so every visitor hears the same moment. `/radio/` shows the next 24 hours in the visitor's local time.
+
+- Track `length` in the discography is the schedule. A wrong length cuts a track off early or leaves a gap, so fix it in the discography.
+- A new release goes to a fixed but random-looking place in the loop (a hash of its first file), and moves what is on air when it deploys.
+- The player remembers the channel in `sessionStorage` and tunes in again after a page change. A browser that blocks autoplay shows the play button instead.
+- Only one player runs at a time. The radio stops for a native `<audio>` or for Webamp (`webamp:play`), and pauses them when it starts (`radio:play`).
+
 ### Release Posts
 
 `eleventy.config.js` adds a virtual template to `src/posts/` for each release in `@tyleretters/discography`. `lib/releasePosts.js` writes its Markdown. There are no files for these posts, but they have the same layout, permalinks, collections and feeds as the others. To change a post, change the release in the discography package, publish it and bump it here. Do not add a Markdown file for a release: its post would be there twice.

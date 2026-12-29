@@ -144,9 +144,15 @@ async function initWebamp() {
     let wasPlaying = false
     webamp.store?.subscribe?.(() => {
       const playing = webamp.getMediaStatus() === 'PLAYING'
-      if (playing && !wasPlaying) claimMediaSession()
+      if (playing && !wasPlaying) {
+        claimMediaSession()
+        document.dispatchEvent(new CustomEvent('webamp:play'))
+      }
       wasPlaying = playing
     })
+
+    // The radio (radio.js) stops on webamp:play, and Webamp on radio:play.
+    document.addEventListener('radio:play', () => webamp.pause())
 
     // Webamp can render #webamp outside the target.
     const webampEl = document.querySelector('#webamp')

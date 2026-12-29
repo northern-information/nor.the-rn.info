@@ -1,0 +1,27 @@
+{#- The two radio channels, on every page. src/scripts/radio.js fills the rows
+    and shows them. `contents` lets the playing row stick to the page. #}
+<section
+  id="radio"
+  aria-label="Radio"
+  class="contents"
+  data-schedule="{{ site.META.PATH_PREFIX | escape }}radio.json?ver={{ radio.version | escape }}"
+  data-base="{{ site.META.PATH_PREFIX | escape }}"
+>
+  {%- for channel in radio.channels %}
+    <div class="radio-row" data-channel="{{ channel.number | escape }}">
+      <button type="button" class="radio-button" aria-label="Play channel {{ channel.number | escape }}, {{ channel.name | escape }}">
+        <span class="radio-number" aria-hidden="true">{{ channel.number }}</span>
+        <svg viewBox="0 0 16 16" class="size-4 shrink-0 fill-current" aria-hidden="true">
+          <path class="radio-play" d="M2 1v14l13-7z" />
+          <path class="radio-stop" d="M2 2h12v12H2z" />
+        </svg>
+      </button>
+      <a href="/radio/" class="radio-now">
+        <span class="radio-title">{{ channel.name }}</span>
+        <span class="radio-track"></span>
+        <span class="radio-until"></span>
+      </a>
+    </div>
+  {%- endfor %}
+</section>
+<script type="module" src="/scripts/radio.js?ver={% assetVersion "src/scripts/radio.js" %}"></script>
