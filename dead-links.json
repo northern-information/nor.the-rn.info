@@ -95,6 +95,10 @@
     "status": 404,
     "since": "2026-11-17"
   },
+  "https://ryleealanza.org/": {
+    "status": "TypeError",
+    "since": "2026-12-29"
+  },
   "https://schollz.com": {
     "status": "UND_ERR_CONNECT_TIMEOUT",
     "since": "2026-12-04"
