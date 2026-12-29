@@ -13,7 +13,8 @@
  * A link is dead only when it fails two times: one time in a parallel pass,
  * and again in a slow sequential pass. Statuses that bot protection or rate
  * limits also send (400, 401, 403, 429) and response timeouts are "unknown".
- * They are reported but never marked. A connection that never opens is dead.
+ * They are reported but never newly marked, and a link already marked stays
+ * marked. A connection that never opens is dead.
  *
  * The script makes about 1,800 requests and takes some minutes. Run it by
  * hand, then review and commit dead-links.json.
@@ -25,7 +26,6 @@
 import { execFileSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
 import { META, PATH_PREFIX } from '../eleventy.config.js'
 import {
   DEAD_LINKS_FILE,
@@ -34,7 +34,7 @@ import {
   readDeadLinks,
 } from '../lib/deadLinks.js'
 
-const ROOT_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
+const ROOT_DIR = path.join(import.meta.dirname, '..')
 const DIST_DIR = path.join(ROOT_DIR, 'dist')
 const SITE_ORIGIN = new URL(META.CANONICAL).origin
 const TODAY = new Date().toISOString().slice(0, 10)
@@ -65,6 +65,8 @@ const DEAD_CODES = new Set([
   'UNABLE_TO_VERIFY_LEAF_SIGNATURE',
 ])
 const UNKNOWN_STATUSES = new Set([400, 401, 403, 429])
+// Twitter answers 200 for profiles that do not exist, so "ok" means nothing.
+const ALWAYS_OK_HOSTS = /^((www|mobile)\.)?(twitter|x)\.com$/
 
 if (!fs.existsSync(DIST_DIR)) {
   console.error('dist/ does not exist. Run `npm run build` first.')
@@ -154,9 +156,11 @@ const request = async (url) => {
 }
 
 // 'ok', 'dead' or 'unknown'
-const classify = ({ status }) => {
+const classify = (url, { status }) => {
   if (typeof status === 'number') {
-    if (status < 400) return 'ok'
+    if (status < 400) {
+      return ALWAYS_OK_HOSTS.test(new URL(url).hostname) ? 'unknown' : 'ok'
+    }
     if (UNKNOWN_STATUSES.has(status)) return 'unknown'
     return 'dead'
   }
@@ -229,7 +233,9 @@ console.log(
 )
 
 const firstPass = await runPool(external, request, CONCURRENCY)
-const suspects = external.filter((url) => classify(firstPass.get(url)) !== 'ok')
+const suspects = external.filter(
+  (url) => classify(url, firstPass.get(url)) !== 'ok'
+)
 
 console.log(`Checking ${suspects.length} failed links again, one at a time...`)
 
@@ -245,8 +251,8 @@ const unknown = []
 const added = []
 
 for (const url of external) {
-  const first = classify(firstPass.get(url))
-  const second = classify(results.get(url))
+  const first = classify(url, firstPass.get(url))
+  const second = classify(url, results.get(url))
   const { status } = results.get(url)
   if (first === 'ok' || second === 'ok') continue
   const pages = links.get(url)
@@ -258,6 +264,8 @@ for (const url of external) {
     deadLinks[url] = { status, since: previous[url]?.since || TODAY }
     if (!previous[url]) added.push(url)
   } else {
+    // An unknown answer does not show that a dead link works again.
+    if (previous[url]) deadLinks[url] = previous[url]
     unknown.push({ url, status, pages })
   }
 }

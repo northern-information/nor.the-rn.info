@@ -12,12 +12,10 @@
 import fs from 'fs'
 import path from 'path'
 import { execFileSync } from 'child_process'
-import { fileURLToPath } from 'url'
 import { DIRS, META } from '../eleventy.config.js'
 import { OPTIMIZED_DIR, SOURCE_DIR } from '../lib/images.js'
 
-const __filename = fileURLToPath(import.meta.url)
-const ROOT = path.join(path.dirname(__filename), '..')
+const ROOT = path.join(import.meta.dirname, '..')
 
 const MAX_FILE_BYTES = 1024 * 1024
 const IMAGE_EXTENSIONS =

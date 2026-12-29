@@ -6,18 +6,19 @@
  * Usage:
  *   npm run generate-release-posts           # Generate all missing release posts
  *   npm run generate-release-posts -- --all  # Regenerate ALL release posts (overwrites existing)
- *   npm run generate-release-posts -- --release "RELEASE TITLE"  # Generate specific release
+ *   npm run generate-release-posts -- --release "RELEASE TITLE"  # Generate specific release (overwrites)
+ *
+ * Some release posts hold text that is only in the post, such as the ASCII art
+ * in "the geometrie of our lost cause". After an overwrite, run `npm run pretty`
+ * and read `git diff src/posts` before you commit.
  */
 
 import fs from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
 import discography from '@tyleretters/discography'
 import { META, getCanonicalProjectSlug } from '../eleventy.config.js'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const POSTS_DIR = path.join(__dirname, '../src/posts')
+const POSTS_DIR = path.join(import.meta.dirname, '../src/posts')
 
 // "02025-11-18" -> "2025-11-18". Unknown month or day ("2006-??-??") becomes 01.
 function parseReleaseDate(dateStr) {
@@ -30,9 +31,19 @@ function parseReleaseDate(dateStr) {
   return normalized
 }
 
-// NFKD turns styled Unicode (Mathematical Script, Fraktur) into base letters.
+// NFKD turns styled Unicode (Mathematical Script, Fraktur) into base letters,
+// for `--release` arguments typed in plain letters and for alt text, because
+// screen readers spell out or skip the styled ones.
 function normalizeUnicode(text) {
   return text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+}
+
+// test/typography.test.js allows only straight quotes and three periods.
+function straighten(text) {
+  return text
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/\u2026/g, '...')
 }
 
 // "00:03:45" -> "3:45"
@@ -52,14 +63,14 @@ function generatePostContent(release) {
   const lines = []
 
   lines.push('---')
-  const title = normalizeUnicode(release.title)
+  const { title } = release
   lines.push(`title: ${quoteTitle(title)}`)
   lines.push(`date: ${parseReleaseDate(release.released)}`)
   lines.push('---')
   lines.push('')
 
   if (release.cover_url) {
-    lines.push(`![${title}](${release.cover_url})`)
+    lines.push(`![${normalizeUnicode(title)}](${release.cover_url})`)
     lines.push('')
   }
 
@@ -80,9 +91,7 @@ function generatePostContent(release) {
     for (const track of release.tracks) {
       const duration = formatDuration(track.length)
       const durationStr = duration ? ` (${duration})` : ''
-      lines.push(
-        `${track.number}. ${normalizeUnicode(track.title)}${durationStr}`
-      )
+      lines.push(`${track.number}. ${track.title}${durationStr}`)
     }
     lines.push('')
   }
@@ -101,7 +110,7 @@ function generatePostContent(release) {
     lines.push('')
   }
 
-  return lines.join('\n')
+  return straighten(lines.join('\n'))
 }
 
 // release_slug is safe for file names. Titles can hold fancy Unicode and quotes.

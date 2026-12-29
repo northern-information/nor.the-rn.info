@@ -17,11 +17,9 @@
 
 import fs from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
 import { fetchPublic, getManifestFiles, readManifest } from '../lib/images.js'
 
-const __filename = fileURLToPath(import.meta.url)
-const ROOT = path.join(path.dirname(__filename), '..')
+const ROOT = path.join(import.meta.dirname, '..')
 
 const ORIGINALS_ONLY = process.argv.includes('--originals')
 const FORCE = process.argv.includes('--force')

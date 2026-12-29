@@ -20,7 +20,7 @@ Intertext · Digital
 6. Kompromat x DJ John Lovetron (4:03)
 7. Rewilding x postsolarpunk (5:06)
 8. Deram x license (6:39)
-9. Hempishere Sync x Tony MF (3:17)
+9. Hemisphere Sync x Tony MF (3:17)
 10. MKULTRA x Alex Mathiesen (4:15)
 
 ## Notes

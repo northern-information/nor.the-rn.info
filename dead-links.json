@@ -95,6 +95,10 @@
     "status": 404,
     "since": "2026-11-17"
   },
+  "https://ryleealanza.org/": {
+    "status": "TypeError",
+    "since": "2026-12-29"
+  },
   "https://schollz.com": {
     "status": "UND_ERR_CONNECT_TIMEOUT",
     "since": "2026-12-04"
@@ -127,6 +131,10 @@
     "status": "ERR_TLS_CERT_ALTNAME_INVALID",
     "since": "2026-11-17"
   },
+  "https://www.amazon.com/dp/B0DWWZ3JRF": {
+    "status": 404,
+    "since": "2026-12-29"
+  },
   "https://www.cnet.com/personal-finance/crypto/heres-how-much-electricity-it-takes-to-mine-bitcoin-and-why-people-are-worried/": {
     "status": 404,
     "since": "2026-11-17"
@@ -139,6 +147,10 @@
     "status": "ENOTFOUND",
     "since": "2026-11-17"
   },
+  "https://www.extinctionsymbol.info": {
+    "status": "ENOTFOUND",
+    "since": "2026-12-29"
+  },
   "https://www.kotaku.com.au/2014/05/the-beauty-of-weird-military-infographics/": {
     "status": 404,
     "since": "2026-11-17"
@@ -146,6 +158,10 @@
   "https://www.naiveweekly.com/p/yatu-espinosa-usb-club": {
     "status": 404,
     "since": "2026-11-17"
+  },
+  "https://www.occulturepodcast.com/archive/solarpunk-gordon-white-jay-springett": {
+    "status": 404,
+    "since": "2026-12-29"
   },
   "https://www.pichardo.dev": {
     "status": 404,

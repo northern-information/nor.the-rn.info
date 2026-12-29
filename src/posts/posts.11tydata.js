@@ -1,7 +1,7 @@
 export default {
+  layout: 'post.njk',
   ogType: 'article',
   eleventyComputed: {
-    layout: 'post.njk',
     permalink: (data) => {
       const date = new Date(data.page.date)
       const y = date.getUTCFullYear()

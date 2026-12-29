@@ -15,7 +15,8 @@ layout: base.njk
     </a>
   </div>
   <div class="post pt-3 pl-2">
-    {{ content | safe }}
+    <h1 class="sr-only">{{ title }}</h1>
+    {{ content }}
     <p>Contact: <a href="mailto:tyler@etters.co">tyler@etters.co</a>, 
       {% for account in site.ACCOUNTS -%}
         <a href="{{ account.url }}">{{ account.label }}</a>{% if loop.revindex == 2 %}, or {% elif not loop.last %}, {% endif %}
