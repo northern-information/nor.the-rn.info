@@ -53,13 +53,9 @@ The Worker serves `/images/*` and `/img-optimized/*` from R2. A build fails when
 
 Remote images (release covers on the R2 asset buckets) are skipped by the transform — they pass through unchanged.
 
-## Generating release posts
+## Release posts
 
-```zsh
-npm run generate-release-posts
-```
-
-Scaffolds blog posts from new entries in `@tyleretters/discography`. See `scripts/generate-release-posts.js`.
+The build makes a blog post for each release in `@tyleretters/discography` (`lib/releasePosts.js`). To change one, change the release in that package.
 
 ## Search
 
@@ -91,10 +87,10 @@ eleventy.config.js
 ./images.manifest.json
 ./lib/dates.js
 ./lib/images.js
+./lib/releasePosts.js
 ./src/data/projects.js
 ./src/data/site.js
 ./src/music/index.njk
 ./src/pages/pages.11tydata.js
 ./src/posts/posts.11tydata.js
-./scripts/generate-release-posts.js
 ```

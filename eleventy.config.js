@@ -18,6 +18,7 @@ import {
 import { sectionAnchorsPlugin } from './lib/sectionAnchors.js'
 import { assetVersion } from './lib/assetVersion.js'
 import { deadLinksPlugin } from './lib/deadLinks.js'
+import { getReleasePost } from './lib/releasePosts.js'
 import {
   formatUTCFull,
   formatUTCISO,
@@ -530,6 +531,14 @@ export default async (eleventyConfig) => {
       }
     })
   })
+
+  for (const release of discography) {
+    const { file, content, data } = getReleasePost(
+      release,
+      getCanonicalProjectSlug(release.project_slug)
+    )
+    eleventyConfig.addTemplate(`${DIRS.POSTS}/${file}`, content, data)
+  }
 
   const getPosts = (collectionApi) =>
     collectionApi.getFilteredByGlob(`${DIRS.INPUT}/${DIRS.POSTS}/*`)

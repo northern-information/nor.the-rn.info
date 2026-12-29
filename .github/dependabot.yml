@@ -13,8 +13,8 @@ updates:
       exclude:
         - '@tyleretters/discography'
     groups:
-      # A discography bump needs `npm run generate-release-posts` (see
-      # scripts/CLAUDE.md), so it gets its own PR.
+      # A discography bump publishes new releases and posts, so it gets its
+      # own PR.
       dev-dependencies:
         patterns:
           - '*'

@@ -11,7 +11,7 @@ eleventyComputed:
       <img src="{{ release.cover_url }}" alt="{{ release.title | escape }} cover" class="h-auto w-full" eleventy:ignore>
     </a>
   </div>
-  <div class="px-2 pt-3" data-section-anchors="h3">
+  <div class="min-w-0 px-2 pt-3" data-section-anchors="h3">
     <div class="flex items-baseline gap-2 font-mono text-sm">
       <time class="text-gray-400" datetime="{{ release.released | dateToUTCISO }}">
         {{- release.released | dateToUTCFull -}}

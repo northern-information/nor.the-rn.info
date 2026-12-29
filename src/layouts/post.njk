@@ -2,13 +2,13 @@
 layout: base.njk
 ---
 <div class="grid grid-cols-1 gap-1 md:grid-cols-5 xl:grid-cols-4">
-  <article class="post px-2 pt-3 md:col-span-3 md:pr-10 xl:col-span-3" data-section-anchors="h2,h3">
+  <article class="post min-w-0 px-2 pt-3 md:col-span-3 md:pr-10 xl:col-span-3" data-section-anchors="h2,h3">
     <div class="flex items-baseline gap-2 font-mono text-sm">
       <time class="text-gray-400" datetime="{{ page.date | dateToUTCISO }}" data-pagefind-ignore>
         {{- page.date | dateToUTCFull -}}
       </time>
       <a
-        href="{{ site.META.GITHUB_URL }}/edit/main/{{ page.inputPath | replace('./', '', 1) }}"
+        href="{{ site.META.GITHUB_URL }}/edit/main/{{ editPath or (page.inputPath | replace('./', '', 1)) }}"
         class="link-primary"
         data-pagefind-ignore
       >
