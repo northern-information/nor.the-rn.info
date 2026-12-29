@@ -72,6 +72,12 @@
     }
   }
 
+  /* ASCII art is wider than a phone or a release column. */
+  .post pre,
+  .release pre {
+    @apply overflow-x-auto;
+  }
+
   .post {
     a {
       @apply text-yellow-300 underline hover:text-yellow-500 hover:no-underline;
