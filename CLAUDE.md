@@ -172,6 +172,10 @@ Result markup comes from the `<script type="text/pagefind-template">` blocks in 
 
 Project links use the canonical slugs in `src/data/projects.js`, because project pages exist only for those. A discography project missing from that file fails the build.
 
+### Videos
+
+`/video/` shows the `releaseVideos` collection (each release's `videos` in the discography, newest first), then the videos in `src/pages/video.md`. List a video there only if it belongs to no release. `test/collections.test.js` fails on a video that is in both.
+
 ### Deployment
 
 The site deploys to a Cloudflare Worker (Workers Static Assets), not Cloudflare Pages. `deploy.yml` reads `CLOUDFLARE_API_TOKEN` from the `production` environment, so only the deploy job can see it.

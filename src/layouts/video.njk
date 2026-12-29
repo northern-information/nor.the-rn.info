@@ -4,6 +4,9 @@ layout: base.njk
 {% from "youtubeEmbed.njk" import embed %}
 <h1 class="sr-only">{{ title }}</h1>
 <div class="av grid gap-8">
+  {% for video in collections.releaseVideos %}
+    {{ embed(video.youtube_id, video.title + " - " + video.project + " (" + (video.released | dateToUTCYear) + ")") }}
+  {% endfor %}
   {% for video in videos %}
     {{ embed(video.id, video.title) }}
   {% endfor %}
