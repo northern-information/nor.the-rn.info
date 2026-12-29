@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import discography from '@tyleretters/discography'
 import projectsData from '../src/data/projects.js'
 import configure from '../eleventy.config.js'
@@ -252,5 +253,37 @@ test('postsByYear: a post dated January 1st stays in its UTC year', () => {
       ['02026', ['2026-01-01T00:00:00Z']],
       ['02025', ['2025-12-31T00:00:00Z']],
     ]
+  )
+})
+
+test('releaseVideos: every discography video once, newest release first', () => {
+  const videos = collections.releaseVideos()
+  const expected = discography.flatMap((release) => release.videos ?? [])
+  assert.ok(expected.length > 0)
+  assert.deepEqual(
+    videos.map((video) => video.youtube_id).sort(),
+    expected.map((video) => video.youtube_id).sort()
+  )
+  assert.ok(videos.every((video) => video.project && video.released))
+  const times = videos.map((video) => releaseTime(video.released))
+  assert.deepEqual(
+    times,
+    times.toSorted((a, b) => b - a)
+  )
+})
+
+test('video.md lists only videos that are not in the discography', () => {
+  const page = readFileSync(
+    new URL('../src/pages/video.md', import.meta.url),
+    'utf8'
+  )
+  const ids = [...page.matchAll(/^ {2}- id: (\S+)$/gm)].map(([, id]) => id)
+  assert.ok(ids.length > 0)
+  const releaseIds = collections
+    .releaseVideos()
+    .map((video) => video.youtube_id)
+  assert.deepEqual(
+    ids.filter((id) => releaseIds.includes(id)),
+    []
   )
 })

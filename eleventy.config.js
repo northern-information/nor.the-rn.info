@@ -482,6 +482,18 @@ export default async (eleventyConfig) => {
     }))
   })
 
+  // Each release's music videos, newest release first.
+  eleventyConfig.addCollection('releaseVideos', () =>
+    discography
+      .toSorted(
+        (a, b) =>
+          getReleaseTimestamp(b.released) - getReleaseTimestamp(a.released)
+      )
+      .flatMap(({ project, released, videos = [] }) =>
+        videos.map((video) => ({ ...video, project, released }))
+      )
+  )
+
   eleventyConfig.addCollection('projects', () => {
     const discographyProjectSlugs = [
       ...new Set(discography.map((r) => r.project_slug)),
