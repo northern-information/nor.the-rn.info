@@ -43,42 +43,6 @@
     "status": 404,
     "since": "2026-11-17"
   },
-  "https://l.llllllll.co/arcologies": {
-    "status": "CERT_HAS_EXPIRED",
-    "since": "2026-11-17"
-  },
-  "https://l.llllllll.co/cascades": {
-    "status": "CERT_HAS_EXPIRED",
-    "since": "2026-11-17"
-  },
-  "https://l.llllllll.co/cci": {
-    "status": "CERT_HAS_EXPIRED",
-    "since": "2026-11-17"
-  },
-  "https://l.llllllll.co/conway": {
-    "status": "CERT_HAS_EXPIRED",
-    "since": "2026-11-17"
-  },
-  "https://l.llllllll.co/dronecaster": {
-    "status": "CERT_HAS_EXPIRED",
-    "since": "2026-11-17"
-  },
-  "https://l.llllllll.co/goldeneye": {
-    "status": "CERT_HAS_EXPIRED",
-    "since": "2026-11-17"
-  },
-  "https://l.llllllll.co/markov": {
-    "status": "CERT_HAS_EXPIRED",
-    "since": "2026-11-17"
-  },
-  "https://l.llllllll.co/u": {
-    "status": "CERT_HAS_EXPIRED",
-    "since": "2026-11-17"
-  },
-  "https://l.llllllll.co/yggdrasil": {
-    "status": "CERT_HAS_EXPIRED",
-    "since": "2026-11-17"
-  },
   "https://mapcorps.net/2021/09/09/1-caveman-dot-sh/": {
     "status": "ENOTFOUND",
     "since": "2026-11-17"
