@@ -456,6 +456,77 @@
     }
   }
 
+  /* Radio rows from src/includes/radioBar.njk, under the nav on every page. */
+  .radio-row {
+    @apply container mx-auto flex h-10 items-stretch border-b border-stone-100 bg-black;
+
+    &.is-playing {
+      @apply sticky top-0 z-40;
+    }
+
+    @media (scripting: none) {
+      display: none;
+    }
+  }
+
+  .radio-button {
+    @apply flex cursor-pointer items-center gap-3 px-2 hover:bg-red-600 focus-visible:-outline-offset-2;
+
+    .radio-stop,
+    .is-playing & .radio-play {
+      display: none;
+    }
+
+    .is-playing & .radio-stop {
+      display: inline;
+    }
+  }
+
+  .radio-number {
+    @apply flex size-6 items-center justify-center bg-white font-bold text-black;
+
+    .is-playing & {
+      @apply bg-red-600 text-white;
+    }
+  }
+
+  .radio-now {
+    @apply flex min-w-0 grow items-center gap-3 px-2 hover:bg-red-600 focus-visible:-outline-offset-2;
+
+    &:hover > * {
+      @apply text-white;
+    }
+  }
+
+  .radio-title {
+    @apply truncate font-bold uppercase;
+  }
+
+  .radio-track {
+    @apply hidden min-w-0 shrink-[4] truncate text-gray-400 md:block;
+  }
+
+  .radio-until {
+    @apply ml-auto shrink-0 font-mono text-sm text-gray-400;
+  }
+
+  /* Schedule on /radio/. Rows match the Chronofile. */
+  .radio-show {
+    @apply border-t border-stone-800;
+
+    a {
+      @apply grid grid-cols-[7.5rem_1fr] items-baseline gap-3 p-2 hover:bg-red-600;
+    }
+
+    a:hover > * {
+      @apply text-white;
+    }
+
+    &.is-on-air .radio-show-title {
+      @apply text-yellow-300;
+    }
+  }
+
   /* Sitemap directory tree: nodes wired together with branch rails drawn from
      pseudo-elements, echoing a terminal `tree` listing. Leaf pages are yellow
      links; structural directories are dimmed. */

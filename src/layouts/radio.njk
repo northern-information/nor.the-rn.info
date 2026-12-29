@@ -1,0 +1,35 @@
+---
+layout: base.njk
+---
+{#- Without JavaScript this lists the rotation. src/scripts/radio.js replaces
+    each list with the shows on air and next, in the visitor's local time. #}
+<header class="px-2 py-7">
+  <h1 class="mb-4 text-4xl font-bold md:text-5xl">{{ title }}</h1>
+  <p class="max-w-[600px] text-lg">
+    Two channels, always on. Everyone who tunes in hears the same moment.
+  </p>
+</header>
+<div class="grid gap-x-1 gap-y-10 pb-12 md:grid-cols-2">
+  {% for channel in radio.channels %}
+    <section data-radio-schedule="{{ channel.number | escape }}" aria-labelledby="channel-{{ channel.number }}">
+      <h2 id="channel-{{ channel.number }}" class="flex items-center gap-3 px-2 pb-3 text-2xl font-bold">
+        <span class="radio-number">{{ channel.number }}</span>
+        {{ channel.name }}
+      </h2>
+      <div class="radio-on-air flex pb-4"></div>
+      <ol class="radio-shows">
+        {% for show in channel.shows %}
+          <li class="radio-show">
+            <a href="{{ show.url }}">
+              <span class="font-mono text-sm text-gray-400"></span>
+              <span>
+                <span class="radio-show-title font-semibold">{{ show.title }}</span><br>
+                <span class="text-sm text-gray-400">{{ show.artist }}</span>
+              </span>
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endfor %}
+</div>
