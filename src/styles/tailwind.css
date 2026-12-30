@@ -457,9 +457,14 @@
   }
 
   /* Radio rows from src/includes/radioBar.njk, beside the title on every
-     page. Row heights and the rule between them match the nav links. */
+     page. Row heights and the gap between them match the nav links. */
   .radio-bar {
-    @apply grid auto-rows-[--spacing(7)] gap-1 bg-white md:auto-rows-[--spacing(10)];
+    @apply relative grid auto-rows-[--spacing(7)] gap-1 bg-black md:auto-rows-[--spacing(10)];
+
+    /* A 1px rule in the middle of the gap, in the gray of .radio-until. */
+    &::after {
+      @apply absolute inset-x-0 top-1/2 h-px bg-gray-400 content-[''];
+    }
 
     @media (scripting: none) {
       display: none;
@@ -480,7 +485,7 @@
 
     /* radio.js sets is-stuck when the header is out of view. */
     .is-stuck > &.is-playing {
-      @apply fixed inset-x-0 top-0 z-40 container mx-auto h-10 border-b border-stone-100;
+      @apply fixed inset-x-0 top-0 z-40 container mx-auto h-10 border-b border-gray-400;
     }
   }
 
