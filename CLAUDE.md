@@ -168,7 +168,7 @@ Result markup comes from the `<script type="text/pagefind-template">` blocks in 
 
 ### Radio
 
-`src/includes/radioBar.njk` puts two channels under the nav on every page: 1 is the mixes, 2 is every other release with MP3s. There is no stream. `lib/radio.js` lays the MP3s end to end in a loop (`/radio.json`), and `src/scripts/radio.js` works out from the UTC clock which file is on air and at what second, so every visitor hears the same moment. `/radio/` shows the next 24 hours in the visitor's local time.
+`src/includes/radioBar.njk` puts two channels beside the title on every page (under it on phones): 1 is the mixes, 2 is every other release with MP3s. There is no stream. `lib/radio.js` lays the MP3s end to end in a loop (`/radio.json`), and `src/scripts/radio.js` works out from the UTC clock which file is on air and at what second, so every visitor hears the same moment. `/radio/` shows the next 24 hours in the visitor's local time.
 
 - Track `length` in the discography is the schedule. A wrong length cuts a track off early or leaves a gap, so fix it in the discography.
 - A new release goes to a fixed but random-looking place in the loop (a hash of its first file), and moves what is on air when it deploys.
