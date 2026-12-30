@@ -309,6 +309,11 @@ async function initRadio(root) {
     schedules.forEach(renderSchedule)
   }
 
+  // The playing row sticks to the top once the header is out of view.
+  new IntersectionObserver(([{ isIntersecting }]) => {
+    root.classList.toggle('is-stuck', !isIntersecting)
+  }).observe(root)
+
   render()
   resume()
   setInterval(() => {

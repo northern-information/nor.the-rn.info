@@ -1,9 +1,9 @@
-{#- The two radio channels, on every page. src/scripts/radio.js fills the rows
-    and shows them. `contents` lets the playing row stick to the page. #}
+{#- The two radio channels, beside the title on every page.
+    src/scripts/radio.js fills the rows. #}
 <section
   id="radio"
   aria-label="Radio"
-  class="contents"
+  class="radio-bar"
   data-schedule="{{ site.META.PATH_PREFIX | escape }}radio.json?ver={{ radio.version | escape }}"
   data-base="{{ site.META.PATH_PREFIX | escape }}"
 >

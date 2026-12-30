@@ -1,10 +1,16 @@
-<nav class="container mx-auto overflow-hidden bg-white text-black">
+<header class="container mx-auto overflow-hidden bg-white text-black">
   {%- include "rule.njk" -%}
   {%- include "spectrum.njk" -%}
   {%- include "rule.njk" -%}
-  {%- include "masthead.njk" -%}
+  <div class="grid gap-1 bg-black md:grid-cols-2 noscript:grid-cols-1!">
+    {%- include "masthead.njk" -%}
+    {%- include "radioBar.njk" -%}
+  </div>
   {%- include "rule.njk" -%}
-  <div class="grid grid-cols-2 gap-1 border-b-4 border-solid border-b-black bg-black md:grid-cols-4">
+  <nav
+    aria-label="Main"
+    class="grid grid-cols-2 gap-1 border-b-4 border-solid border-b-black bg-black md:grid-cols-4"
+  >
     {%- for item in navigation -%}
       {%- set is_active = false -%}
       {%- set is_search = item.label == 'Search' -%}
@@ -36,6 +42,6 @@
         {%- endif -%}
       </a>
     {%- endfor -%}
-  </div>
+  </nav>
   {%- include "spectrum.njk" -%}
-</nav>
+</header>

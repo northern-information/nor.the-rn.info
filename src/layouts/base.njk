@@ -22,7 +22,6 @@
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
     {% include "nav.njk" %}
-    {% include "radioBar.njk" %}
     {#- Pagefind indexes only data-pagefind-body, and drops pages without it.
         Listing pages set `searchIndex: false`, because they repeat every title. #}
     <main id="main" class="container mx-auto"{% if searchIndex != false %} data-pagefind-body{% endif %}>
