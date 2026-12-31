@@ -408,6 +408,27 @@ test('structuredData leaves out what it cannot fill', () => {
   )
 })
 
+test('structuredData names track artists and links a release to its streams', () => {
+  const album = filters.structuredData({
+    release: {
+      id: 'stub',
+      title: 'Compilation',
+      project: 'Label',
+      released: '02020-01-01',
+      tracks: [{ title: 'One', artist: 'Guest' }, { title: 'Two' }],
+      streams: [
+        { platform: 'Bandcamp', url: 'https://label.bandcamp.com/album/stub' },
+      ],
+    },
+  })
+  assert.deepEqual(album.track[0].byArtist, {
+    '@type': 'MusicGroup',
+    name: 'Guest',
+  })
+  assert.equal(album.track[1].byArtist, undefined)
+  assert.deepEqual(album.sameAs, ['https://label.bandcamp.com/album/stub'])
+})
+
 test('structuredData links a project to its website with sameAs', () => {
   const group = filters.structuredData({
     project: { name: 'Stuxnet', website: 'https://stuxnet.me' },

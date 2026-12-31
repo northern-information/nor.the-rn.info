@@ -19,6 +19,7 @@ import { sectionAnchorsPlugin } from './lib/sectionAnchors.js'
 import { assetVersion } from './lib/assetVersion.js'
 import { deadLinksPlugin } from './lib/deadLinks.js'
 import { getReleasePost } from './lib/releasePosts.js'
+import { getSameAs } from './lib/releaseLinks.js'
 import {
   formatUTCFull,
   formatUTCISO,
@@ -185,10 +186,15 @@ const getStructuredData = ({
       image,
       datePublished: toIsoDate(release.released),
       byArtist: { '@type': 'MusicGroup', name: release.project },
+      sameAs: getSameAs(release, discography),
       numTracks: release.tracks?.length,
       track: release.tracks?.map((track) => ({
         '@type': 'MusicRecording',
         name: track.title,
+        // Only compilations name an artist for each track.
+        byArtist: track.artist
+          ? { '@type': 'MusicGroup', name: track.artist }
+          : undefined,
         duration: toIsoDuration(track.length),
       })),
     }
